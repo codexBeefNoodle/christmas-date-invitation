@@ -59,6 +59,20 @@ export const cardConfig = {
     countdownAt: '2026-12-20T00:00:00+08:00',
     location: 'TAIWAN',
   },
+  calendar: {
+    // 約會時間未定，先建立 12/20 全天事件；日期沿用上方 countdownAt。
+    filename: 'christmas-date.ics',
+    eventTitle: '{sender}與{recipient}的聖誕約會',
+    eventDescription: '奇美博物館散步、今鶴 Jinher 吃飯、交換聖誕禮物。',
+    eventLocation: '奇美博物館，台南市',
+    promptTitle: '把這一天留在行事曆？',
+    promptCopy: '12 月 20 日，我們的聖誕約會。時間還沒定，先幫你留下一整天。',
+    appleButton: '加入 iPhone 行事曆',
+    googleButton: '使用 Google 行事曆',
+    skipButton: '先不用',
+    reopenButton: '加入行事曆',
+    importHint: '若下載了 .ics 檔，請開啟檔案並選擇加入行事曆。',
+  },
   brand: {
     wordmark: 'OUR LITTLE CHRISTMAS DATE',
     filmCreditPrefix: 'A FILM BY',

@@ -363,7 +363,23 @@
             <div class="finale-actions">
               <button id="replay-fireworks" class="finale-replay" type="button"><span>{{ text(config.reply.replayButton) }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M19 12a7 7 0 1 1-2-4.9L20 12"/></svg></button>
               <button id="finale-home" class="finale-home" type="button" :aria-label="text(config.reply.homeButton)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>{{ text(config.reply.homeButton) }}</span></button>
+              <button ref="calendarReopenButton" class="finale-calendar" type="button" :aria-label="text(config.calendar.reopenButton)" @click="openCalendarPrompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg><span>{{ text(config.calendar.reopenButton) }}</span></button>
           </div>
+          </div>
+          <div v-if="calendarPromptOpen" class="calendar-prompt-layer">
+            <button class="calendar-prompt-backdrop" type="button" :aria-label="text(config.calendar.skipButton)" @click="closeCalendarPrompt"></button>
+            <section ref="calendarDialog" class="calendar-prompt" role="dialog" aria-modal="true" aria-labelledby="calendar-prompt-title" aria-describedby="calendar-prompt-copy">
+              <span class="calendar-prompt-mark" aria-hidden="true">✧</span>
+              <p class="calendar-prompt-eyebrow">SAVE THE DATE</p>
+              <h3 id="calendar-prompt-title">{{ text(config.calendar.promptTitle) }}</h3>
+              <p id="calendar-prompt-copy" class="calendar-prompt-copy">{{ text(config.calendar.promptCopy) }}</p>
+              <div class="calendar-prompt-actions">
+                <a ref="calendarPrimaryAction" class="calendar-prompt-primary" :href="assetUrl(config.calendar.filename)" @click="closeCalendarPrompt">{{ text(config.calendar.appleButton) }}</a>
+                <a class="calendar-prompt-secondary" :href="googleCalendarLink" target="_blank" rel="noopener noreferrer" @click="closeCalendarPrompt">{{ text(config.calendar.googleButton) }}</a>
+              </div>
+              <button class="calendar-prompt-skip" type="button" @click="closeCalendarPrompt">{{ text(config.calendar.skipButton) }}</button>
+              <p class="calendar-prompt-hint">{{ text(config.calendar.importHint) }}</p>
+            </section>
           </div>
         </div>
       </section>
@@ -374,9 +390,11 @@
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { startChristmasMusic } from './christmasMusic.js'
 import { playTreeLightingSound } from './treeLightingSound.js'
+import { googleCalendarUrl } from './calendar.js'
 import { cardConfig, formatCardText } from './config.js'
 const config = cardConfig
 const assetUrl = (name) => `${import.meta.env.BASE_URL}${name}`
+const googleCalendarLink = googleCalendarUrl(config)
 const pageFromHash = () => {
   const page = Number(window.location.hash.match(/^#step-(\d+)$/)?.[1]) - 1
   return Number.isInteger(page) && page >= 0 && page < config.navigation.pages.length ? page : 0
@@ -444,6 +462,10 @@ let stopTreeLightingSound
 const fireworksActive = ref(false)
 const fireworksVisible = ref(false)
 const finaleVisible = ref(false)
+const calendarPromptOpen = ref(false)
+const calendarDialog = ref(null)
+const calendarPrimaryAction = ref(null)
+const calendarReopenButton = ref(null)
 const fireworksCanvas = ref(null)
 let countdownTimer
 let envelopeTimer
@@ -486,6 +508,7 @@ function stopFireworks() {
   fireworksActive.value = false
   fireworksVisible.value = false
   finaleVisible.value = false
+  calendarPromptOpen.value = false
   if (fireworksFrame) window.cancelAnimationFrame(fireworksFrame)
   if (fireworksResize) window.removeEventListener('resize', fireworksResize)
   fireworksFrame = undefined
@@ -506,11 +529,13 @@ function finishFireworks() {
   fireworksFadeTimer = window.setTimeout(() => {
     fireworksVisible.value = false
     finaleVisible.value = true
+    openCalendarPrompt()
     fireworksFadeTimer = undefined
   }, 350)
 }
 function startFireworks() {
   if (fireworksActive.value) return
+  calendarPromptOpen.value = false
   snowballActive.value = false
   window.clearTimeout(fireworksEndTimer)
   window.clearTimeout(fireworksFadeTimer)
@@ -761,6 +786,23 @@ function handleClick(event) {
 }
 function onHistory(event) { goTo(event.state?.page ?? pageFromHash(), false) }
 function onKey(event) {
+  if (calendarPromptOpen.value) {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      closeCalendarPrompt()
+      return
+    }
+    if (event.key === 'Tab') {
+      const focusable = [...(calendarDialog.value?.querySelectorAll('a, button') ?? [])]
+      if (focusable.length) {
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+      }
+    }
+    return
+  }
   if ((event.key === 'Enter' || event.key === ' ') && document.activeElement?.id === 'finale-tree-toggle') {
     event.preventDefault()
     activateChristmasTree()
@@ -777,6 +819,14 @@ function activateChristmasTree() {
     treeLit.value = true
     nextTick(() => treeRunnerMotion.value?.beginElement?.())
   })
+}
+function openCalendarPrompt() {
+  calendarPromptOpen.value = true
+  nextTick(() => calendarPrimaryAction.value?.focus())
+}
+function closeCalendarPrompt() {
+  calendarPromptOpen.value = false
+  nextTick(() => calendarReopenButton.value?.focus())
 }
 function throwSnowball() {
   const scene = finaleScene.value?.getBoundingClientRect()
