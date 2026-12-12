@@ -1,0 +1,210 @@
+/* Chapter two: a letter kept inside the same blue-and-gold Christmas world. */
+.confession.page-step.is-active {
+  box-sizing: border-box;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  min-height: 100svh;
+  height: 100svh;
+  padding: 92px 36px 42px;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 14% 18%, #e2c87866 0 1px, transparent 3px),
+    radial-gradient(circle at 82% 27%, #dce7ff88 0 1px, transparent 3px),
+    radial-gradient(circle at 24% 78%, #dce7ff55 0 2px, transparent 4px),
+    radial-gradient(ellipse at 50% 41%, #435987 0, #314673 48%, #22355f 80%, #182a50 100%);
+}
+.confession.page-step::before {
+  z-index: 0;
+  inset: 25px clamp(16px, 4vw, 55px);
+  border: 1px solid #e7ce8863;
+  box-shadow: inset 0 0 0 5px #ffffff04;
+}
+.confession.page-step::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 40%, #0c1b3b35 100%);
+  pointer-events: none;
+}
+.confession-inner {
+  box-sizing: border-box;
+  isolation: isolate;
+  z-index: 2;
+  width: min(100%, 630px);
+  max-width: 630px;
+  margin: auto;
+  padding: clamp(45px, 6vh, 63px) clamp(26px, 5vw, 58px) 31px;
+  border: 1px solid #f3dfa06e;
+  background: linear-gradient(150deg, #ffffff13 0%, #7789b710 37%, #12285120 100%);
+  box-shadow: 0 25px 70px #07143242, inset 0 1px 0 #ffffff29;
+  text-align: center;
+  animation: letter-arrive .7s cubic-bezier(.2,.75,.25,1) both;
+}
+.confession-inner::before {
+  z-index: 0;
+  inset: 10px;
+  border: 1px solid #e5d8b442;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+.confession-inner::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 19px;
+  background:
+    linear-gradient(#f3d88c, #f3d88c) left top / 18px 1px no-repeat,
+    linear-gradient(#f3d88c, #f3d88c) left top / 1px 18px no-repeat,
+    linear-gradient(#f3d88c, #f3d88c) right bottom / 18px 1px no-repeat,
+    linear-gradient(#f3d88c, #f3d88c) right bottom / 1px 18px no-repeat;
+  opacity: .65;
+  pointer-events: none;
+}
+.confession-inner > * { position: relative; z-index: 1; }
+.confession-inner .eyebrow {
+  margin: 0;
+  color: #efd79e;
+  font-size: 10px;
+  letter-spacing: .23em;
+}
+.confession-name {
+  margin: 23px 0 0;
+  color: #fff5dc;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: .2em;
+}
+.confession-inner h2 {
+  margin: 12px 0 0;
+  color: #fffdf8;
+  font-size: clamp(43px, 5vw, 60px);
+  line-height: 1.42;
+  letter-spacing: .1em;
+  text-shadow: 0 5px 24px #101f4988;
+}
+.confession-inner h2 em {
+  color: #f4d283;
+  font-style: normal;
+  text-shadow: 0 3px 20px #e7bd6650;
+}
+.confession-copy {
+  max-width: 460px;
+  margin: 25px auto 0;
+  color: #ebedf5;
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 2.15;
+  letter-spacing: .065em;
+  text-wrap: pretty;
+}
+.confession-seal {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  margin: 22px auto 0;
+  padding: 14px 18px 0;
+  border-top: 1px solid #ead7a880;
+  color: #f3d88f;
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: .18em;
+  transform: none;
+  white-space: nowrap;
+}
+.confession .step-navigation {
+  width: 100%;
+  max-width: none;
+  margin: 24px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid #dfd8ca43;
+}
+.confession .step-navigation > span { color: #e3d5b5; }
+.confession .step-back { color: #ecedf4; }
+.confession .step-next {
+  min-width: 215px;
+  border: 1px solid #eed7a0;
+  color: #23345b;
+  background: linear-gradient(120deg, #f7e3ad, #dcb66d);
+  box-shadow: inset 0 1px #fff9df, 0 8px 20px #0d1c3a4d;
+}
+.confession .step-next:hover { background: linear-gradient(120deg, #fff0c7, #e8c580); }
+.confession .step-next span { color: #23345b; }
+.confession-heart {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  bottom: auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d9b68a;
+  border-radius: 50%;
+  color: #a64152;
+  background: #e9d4ae;
+  box-shadow: inset 0 1px #fff3d9, 0 3px 10px #08153355;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1;
+  transform: rotate(12deg);
+}
+.confession-lisianthus {
+  z-index: 3;
+  top: max(80px, calc(50% - 330px));
+  right: max(5%, calc(50% - 390px));
+  width: clamp(135px, 13vw, 170px);
+  opacity: 1;
+  filter: drop-shadow(0 10px 14px #111e3c73) drop-shadow(0 0 13px #f7f0cb2b);
+}
+.confession.is-active .confession-lisianthus.is-near {
+  filter: drop-shadow(0 10px 14px #111e3c73) drop-shadow(0 0 16px #fff5d178);
+}
+@keyframes letter-arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 700px) {
+  .confession.page-step.is-active { padding: 105px 22px 32px; }
+  .confession.page-step::before { inset: 16px 12px; }
+  .confession-inner { padding: 48px 28px 26px; }
+  .confession-inner .eyebrow { font-size: 9px; }
+  .confession-name { margin-top: 16px; font-size: 18px; }
+  .confession-inner h2 { font-size: clamp(37px, 9vw, 49px); }
+  .confession-copy { margin-top: 21px; font-size: 11px; line-height: 2.05; }
+  .confession-seal { margin-top: 17px; padding-top: 11px; font-size: 10px; }
+  .confession .step-navigation { margin-top: 20px; padding-top: 12px; }
+  .confession .step-next { min-width: 0; }
+  .confession-lisianthus { top: 66px; right: 22px; width: 110px; }
+}
+@media (max-width: 380px) {
+  .confession.page-step.is-active { padding: 85px 15px 22px; }
+  .confession-inner { padding: 39px 18px 22px; }
+  .confession-inner::after { inset: 15px; }
+  .confession-inner .eyebrow { font-size: 8px; letter-spacing: .14em; }
+  .confession-name { margin-top: 13px; font-size: 17px; }
+  .confession-inner h2 { margin-top: 8px; font-size: 36px; line-height: 1.36; }
+  .confession-copy { margin-top: 16px; font-size: 11px; line-height: 1.85; }
+  .confession-seal { margin-top: 13px; font-size: 9px; }
+  .confession .step-navigation { margin-top: 16px; }
+  .confession .step-navigation > span { display: none; }
+  .confession .step-next { font-size: 9px; }
+  .confession-lisianthus { top: 56px; right: 13px; width: 86px; }
+  .confession-heart { display: none; }
+}
+@media (max-width: 700px) and (max-height: 650px) {
+  .confession.page-step.is-active { align-items: safe center; padding-top: 72px; }
+  .confession-inner { padding-top: 34px; }
+  .confession-lisianthus { top: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confession-inner,
+  .confession.is-active .confession-lisianthus { animation: none; }
+}

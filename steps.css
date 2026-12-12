@@ -1,0 +1,53 @@
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden}
+main#top{height:100svh;overflow:hidden}
+.page-step:not(.opening){position:relative;min-height:100svh;height:100svh;padding:96px 28px 100px;display:flex;align-items:center;justify-content:center;overflow:auto}
+.opening.page-step.is-active{display:block;height:100svh;min-height:720px;padding:0 50px}
+.page-step.is-active:not(.opening){display:flex;animation:step-in .42s ease both}
+.step-navigation{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,640px);margin:48px auto 0;color:#d6dceb;font-size:9px;letter-spacing:.12em}
+.date-scene>.step-navigation{position:absolute;bottom:30px;left:7%;right:7%;width:auto;margin:0}
+.step-next,.step-back{min-height:42px;padding:0 15px;border:1px solid #e9c85f;background:transparent;color:#f3d369;font:inherit;font-size:10px;letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.step-next{background:#edc43d;color:#182344;font-weight:700}
+.step-next:hover,.step-back:hover{transform:translateY(-2px)}
+.step-next:hover{background:#ffdc61}.step-back:hover{background:#ffffff12}
+.step-next b{padding-left:14px;font-size:14px}
+.step-navigation>span{color:#d6dceb;font-size:9px;letter-spacing:.14em;white-space:nowrap}
+.instruction-page{width:min(100%,560px);text-align:center;padding:10px 0 2px}
+.instruction-page .eyebrow{color:#efc548;font-size:10px;letter-spacing:.2em}
+.instruction-kicker{margin:25px 0 8px;color:#d9dfef;font-size:11px;letter-spacing:.14em}
+.instruction-page h2{margin:0;font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(60px,10vw,92px);font-weight:400;line-height:.98;letter-spacing:.045em;color:#f1c344;text-shadow:0 3px 0 #9f7627}
+.instruction-page h2 span{color:#f5f3ed}
+.instruction-rule{position:relative;width:min(100%,330px);margin:25px auto 23px;border-top:1px solid #e6e8f1a8;color:#f2c646;font-size:12px}
+.instruction-rule::first-letter{background:#304575}
+.instruction-copy{margin:0 auto 19px;color:#e0e4ee;font-size:12px;line-height:2.1;letter-spacing:.04em}
+.instruction-page address{margin:0 0 8px;color:#c4cce0;font-size:10px;font-style:normal;letter-spacing:.05em}
+.map-link{display:inline-block;color:#f1ca52;font-size:10px;text-decoration:underline;text-underline-offset:4px}
+.instruction-note{margin:16px 0 0;color:#bcc6dd;font-size:9px}
+.instruction-page .step-navigation{margin-top:49px}
+.gift-box-illustration{margin:21px auto 0;font-size:62px;filter:drop-shadow(0 9px 14px #080e2299)}
+.confession .step-navigation span{color:#c6cde0}
+.reply-scene .reply-back{margin-top:26px}
+@keyframes step-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ .topbar{position:absolute}
+ .page-step:not(.opening){padding:84px 23px 82px;overflow:auto}
+ .opening.page-step.is-active{height:100svh;min-height:720px;padding:0 29px}
+ .step-navigation{margin-top:37px;gap:8px}
+ .step-next,.step-back{min-height:40px;padding:0 11px;font-size:9px}
+ .date-scene>.step-navigation{bottom:21px;left:20px;right:20px}
+ .instruction-page h2{font-size:73px}
+ .instruction-page .step-navigation{margin-top:42px}
+ .instruction-copy{font-size:11px}
+}
+@media(max-height:760px){
+ .opening.page-step.is-active{min-height:100svh}
+ .opening-copy{padding-top:100px}
+ .opening-to{margin-bottom:32px}
+ .opening h1 .script-title{font-size:60px}
+ .opening h1 .poster-title-large{font-size:56px}
+ .opening h1 .script-party{font-size:62px}
+ .opening .poster-date{margin-top:14px;font-size:17px}
+ .opening-sub{margin-top:17px;margin-bottom:10px}
+ .poster-activities{margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.page-step.is-active{animation:none}}

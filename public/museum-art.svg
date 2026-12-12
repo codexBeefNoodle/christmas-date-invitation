@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff9e9"/>
+      <stop offset=".52" stop-color="#e2e8e6"/>
+      <stop offset="1" stop-color="#9eafbd"/>
+    </linearGradient>
+    <linearGradient id="stone-side" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e3e8e3"/>
+      <stop offset="1" stop-color="#8999ad"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#7189a5"/>
+      <stop offset="1" stop-color="#3d577c"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#29456e"/>
+      <stop offset="1" stop-color="#7790a5"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0b9"/>
+      <stop offset=".54" stop-color="#c99f55"/>
+      <stop offset="1" stop-color="#9d773e"/>
+    </linearGradient>
+    <radialGradient id="moon-haze">
+      <stop stop-color="#f5d99b" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#f5d99b" stop-opacity="0"/>
+    </radialGradient>
+    <g id="window">
+      <path d="M0 54V19a16 16 0 0 1 32 0v35Z" fill="url(#stone-side)" stroke="#8094a6" stroke-width="2"/>
+      <path d="M4 50V20a12 12 0 0 1 24 0v30Z" fill="url(#glass)" stroke="#d5dfdc" stroke-width="1.5"/>
+      <path d="M16 8v42M4 27h24" stroke="#a5b9bd" stroke-width="1.5"/>
+      <path d="M1 54h30" stroke="#f8f4e6" stroke-width="3"/>
+      <path d="M6 21c1-8 5-12 10-13" stroke="#f8df9f" stroke-opacity=".7" stroke-width="1.5"/>
+    </g>
+    <g id="column">
+      <path d="M0 9h23l-3 6H3Z" fill="url(#stone)" stroke="#8495a8" stroke-width="1.3"/>
+      <path d="M2 6c3 2 5 1 7-3 1 3 3 4 5 2 3-2 5-1 7 1l2 3H0Z" fill="#f7f3e7" stroke="#9aaaad" stroke-width="1.2"/>
+      <path d="M5 15h13l-2 72H7Z" fill="url(#stone)" stroke="#8c9eaa" stroke-width="1.2"/>
+      <path d="M9 16 10 85M14 16 13 85" stroke="#b5c1c0" stroke-width="1"/>
+      <path d="M3 87h17l3 5H0Z" fill="#e6e8e2" stroke="#8295a4" stroke-width="1.2"/>
+    </g>
+    <g id="lamp">
+      <path d="M0 0v51M-5 51H5" stroke="#465f7a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M-5 5h10l-2 12h-6Z" fill="#f2d18a" stroke="#6a7580" stroke-width="1.5"/>
+      <path d="M-7 4 0-2 7 4Z" fill="url(#roof)" stroke="#7d8b9a" stroke-width="1.2"/>
+      <circle cy="9" r="17" fill="url(#moon-haze)"/>
+    </g>
+  </defs>
+
+  <circle cx="617" cy="61" r="44" fill="url(#moon-haze)"/>
+  <circle cx="617" cy="61" r="16" fill="#e9cf92" fill-opacity=".26" stroke="#d8b978" stroke-opacity=".5"/>
+  <path d="M49 343c124-34 236-42 331-42s207 8 331 42" stroke="#b4aa8c" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M36 361c176-21 310-23 344-23s168 2 344 23" stroke="#b3bdab" stroke-opacity=".48" stroke-width="3"/>
+
+  <!-- A restrained architectural portrait of the museum's dome and wings. -->
+  <path d="M301 191v-25h158v25" fill="url(#stone)" stroke="#899cad" stroke-width="2"/>
+  <path d="M323 166v-12h114v12" fill="#d4ddd9" stroke="#8a9dad" stroke-width="1.8"/>
+  <path d="M332 153c0-46 19-78 48-78s48 32 48 78Z" fill="url(#stone)" stroke="#8398ab" stroke-width="2.5"/>
+  <path d="M338 149c2-36 18-64 42-69 24 5 40 33 42 69" stroke="#fcf7e9" stroke-width="2"/>
+  <path d="M351 149c1-34 11-58 29-69m29 69c-1-34-11-58-29-69" stroke="#a0b1b7" stroke-width="1.5"/>
+  <path d="M380 80v69" stroke="#9dabb4" stroke-width="1.4"/>
+  <path d="M329 151h102m-100 8h98" stroke="#f8f4e8" stroke-width="4"/>
+  <path d="M365 77h30l-4-5h-22Z" fill="url(#gold)" stroke="#b48e53" stroke-width="1.2"/>
+  <path d="M375 70c2-8-1-13 3-17l3-4 3 4c3 4 1 9 2 17Z" fill="url(#gold)"/>
+  <circle cx="381" cy="46" r="3.5" fill="#e3c078"/>
+  <path d="m378 58-9 6m14-7 9 6" stroke="#c19a5b" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Symmetrical wings with a double tier of arched windows. -->
+  <path d="M70 229h215v101H70Zm405 0h215v101H475Z" fill="url(#stone)" stroke="#8b9eae" stroke-width="2"/>
+  <path d="M59 220h235v13H59Zm407 0h235v13H466Z" fill="#e8ece5" stroke="#7c91a5" stroke-width="2"/>
+  <path d="M72 215h212m192 0h212" stroke="#f7eed8" stroke-width="5"/>
+  <path d="M68 326h225m174 0h225" stroke="#778ca0" stroke-width="5"/>
+  <path d="M78 247h202m200 0h202" stroke="#f9f4e7" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M84 319v-82m42 82v-82m43 82v-82m43 82v-82m43 82v-82m250 82v-82m43 82v-82m43 82v-82m42 82v-82" stroke="#a0afba" stroke-width="3"/>
+  <use href="#window" x="87" y="260"/><use href="#window" x="132" y="260"/>
+  <use href="#window" x="177" y="260"/><use href="#window" x="222" y="260"/>
+  <use href="#window" x="506" y="260"/><use href="#window" x="551" y="260"/>
+  <use href="#window" x="596" y="260"/><use href="#window" x="641" y="260"/>
+  <path d="M70 237h215m190 0h215" stroke="#b6c3bf" stroke-width="2"/>
+
+  <!-- The central pediment, portico and six fluted columns. -->
+  <path d="M272 209h216v121H272Z" fill="url(#stone-side)" stroke="#8498a9" stroke-width="2"/>
+  <path d="M282 217h196v101H282Z" fill="url(#glass)" stroke="#f7f0df" stroke-width="2"/>
+  <path d="M280 206 380 172 480 206Z" fill="url(#stone)" stroke="#7d93a7" stroke-width="2.6"/>
+  <path d="M296 203 380 178 464 203Z" fill="#b8c5c4" stroke="#f9f4e8" stroke-width="2"/>
+  <path d="M345 194c20-7 50-7 70 0m-35-8v12" stroke="#a99166" stroke-width="1.5"/>
+  <path d="M266 206h228v10H266Z" fill="#f4efe2" stroke="#7890a4" stroke-width="2"/>
+  <path d="M278 219h204v7H278Z" fill="url(#stone)" stroke="#8297a8" stroke-width="1.5"/>
+  <use href="#column" x="287" y="226"/><use href="#column" x="319" y="226"/>
+  <use href="#column" x="351" y="226"/><use href="#column" x="383" y="226"/>
+  <use href="#column" x="415" y="226"/><use href="#column" x="447" y="226"/>
+  <path d="M266 319h228v10H266Z" fill="#ecede5" stroke="#8095a6" stroke-width="2"/>
+  <path d="M255 330h250v6H255ZM237 336h286v6H237ZM216 342h328v6H216Z" fill="#aab8bc" stroke="#8397a6" stroke-width="1.5"/>
+  <path d="M338 315h84v15h-84Z" fill="#d8ded9" stroke="#7a8fa1" stroke-width="1.5"/>
+  <path d="M371 272h18v43h-18Z" fill="#29446a" stroke="#d7e0db" stroke-width="1.5"/>
+  <path d="M380 273v42" stroke="#c8d5d3" stroke-width="1.2"/>
+
+  <!-- Forecourt, soft winter greenery, and warm lamps. -->
+  <path d="M92 348h576m-630 12h684" stroke="#8c9b9c" stroke-width="2" stroke-opacity=".65"/>
+  <path d="M315 350 266 396m179-46 49 46M380 350v46" stroke="#b6b0a0" stroke-width="2" stroke-opacity=".5"/>
+  <path d="M96 342c-29-9-49-10-76 3m644-3c29-9 49-10 76 3" stroke="#557868" stroke-width="7" stroke-linecap="round" stroke-opacity=".55"/>
+  <path d="M117 346c-15-10-34-10-52-3m578 3c15-10 34-10 52-3" stroke="#7c987f" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/>
+  <use href="#lamp" x="185" y="315"/><use href="#lamp" x="575" y="315"/>
+  <path d="M19 369c145 20 270 30 361 30s216-10 361-30" stroke="url(#gold)" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M274 383c35 4 71 6 106 6s71-2 106-6" stroke="#63839a" stroke-opacity=".35" stroke-width="2"/>
+</svg>

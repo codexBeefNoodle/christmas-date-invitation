@@ -1,0 +1,21 @@
+/* Chapter five: a warm dinner invitation within the card's winter palette. */
+#dinner-page.page-step.is-active{box-sizing:border-box;display:flex;align-items:safe center;justify-content:center;padding:88px 26px 38px;background:linear-gradient(90deg,#101b32a8,#17213748 55%,#20172975),url('/jinher-interior.png') center / cover no-repeat}
+#dinner-page::before{content:"";position:absolute;inset:22px;border:1px solid #b38c6380;pointer-events:none}
+#dinner-page .instruction-page{box-sizing:border-box;width:min(100%,620px);padding:35px 42px 29px;border:1px solid #ba9b7899;background:linear-gradient(150deg,#fffbf3f2,#f4e9daed);box-shadow:0 24px 65px #080d1b88,inset 0 0 0 7px #ffffffa1}
+#dinner-page .instruction-page::before{content:"";position:absolute;inset:13px;border:1px solid #c6a78166;pointer-events:none}
+#dinner-page .instruction-page .eyebrow{color:#976c4c;font-size:10px;letter-spacing:.22em}
+#dinner-page .instruction-kicker{margin:20px 0 13px;color:#736255;font-size:11px;letter-spacing:.12em}
+#dinner-page .instruction-page h2{margin:0;color:#ab704d;font-size:clamp(55px,7vw,82px);line-height:1.03;letter-spacing:.09em;text-shadow:0 2px #fff6e7}
+#dinner-page .instruction-page h2 span{color:#303c59}
+#dinner-page .instruction-rule{margin:23px auto 19px;color:#b77a59}
+#dinner-page .instruction-copy{max-width:430px;margin-bottom:16px;color:#514c4d;font-size:12px;line-height:2.1}
+#dinner-page .instruction-page address{color:#786d69;font-size:11px}
+#dinner-page .map-link{display:inline-block;margin-top:9px;color:#92573f;font-size:11px;font-weight:700;text-underline-offset:5px}
+#dinner-page .instruction-note{max-width:430px;margin:15px auto 0;color:#7e6961;font-size:10px;line-height:1.7}
+#dinner-page .instruction-page .step-navigation{margin-top:25px;padding-top:15px;border-color:#bfa68a91}
+#dinner-page .step-back{color:#665960}
+#dinner-page .step-next{border-color:#a7755f;background:linear-gradient(115deg,#a95e50,#854958);color:#fff5e9;box-shadow:0 7px 16px #67463832,inset 0 1px #fff8e65c}
+#dinner-page .step-next:hover{background:linear-gradient(115deg,#b96d5a,#975261)}
+#dinner-page .dinner-art{display:none}
+@media(max-width:700px){#dinner-page.page-step.is-active{padding:78px 18px 24px;background-position:58% center}#dinner-page::before{inset:12px}#dinner-page .instruction-page{padding:30px 24px 23px}#dinner-page .instruction-page h2{font-size:clamp(48px,12vw,68px)}}
+@media(max-width:380px){#dinner-page.page-step.is-active{padding:69px 15px 19px}#dinner-page .instruction-page{padding:24px 17px 18px}#dinner-page .instruction-page::before{inset:9px}#dinner-page .instruction-kicker{margin:14px 0 9px}#dinner-page .instruction-page h2{font-size:47px}#dinner-page .instruction-rule{margin:16px auto 12px}#dinner-page .instruction-copy{font-size:11px;line-height:1.8}#dinner-page .instruction-note{margin-top:11px}#dinner-page .instruction-page .step-navigation{margin-top:17px}#dinner-page .step-next{min-width:0}}

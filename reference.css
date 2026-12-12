@@ -1,0 +1,46 @@
+/* Latest reference: midnight blue, white script, condensed gold title, icy ornaments. */
+:root{--poster-blue:#293a68;--poster-gold:#efbd36;--poster-pale:#e8eaf4;--poster-red:#bf2541;--poster-green:#6d83c4}
+body{background:#172447;color:#f5f3ed}
+.opening{background:radial-gradient(ellipse at 50% 45%,#3b4e7d 0%,#30416f 46%,#26375f 78%,#1d2d53 100%);box-shadow:0 0 65px #08132a}
+.opening::before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(circle at 51% 24%,#92a8de20 0 2px,transparent 4px),radial-gradient(circle at 24% 40%,#d6ddff20 0 3px,transparent 5px),radial-gradient(circle at 82% 52%,#d6ddff19 0 4px,transparent 7px),radial-gradient(circle at 20% 77%,#e1e7ff18 0 3px,transparent 6px),radial-gradient(circle at 78% 82%,#e1e7ff17 0 5px,transparent 8px)}
+.poster-frame{z-index:2}
+.poster-frame>rect{display:none}
+.poster-frame .poster-pines{stroke:#8ca4e2;stroke-width:5;filter:drop-shadow(0 2px 4px #18274d)}
+.poster-frame .poster-stars{fill:#f5c83e;filter:drop-shadow(0 1px 6px #f5c83e50)}
+.poster-frame .poster-snowflakes{stroke:#a5b7ee;stroke-width:3.4;filter:drop-shadow(0 0 4px #96a9e455)}
+.poster-frame .poster-gifts{filter:drop-shadow(0 8px 12px #111b3d99)}
+.poster-frame .poster-baubles{stroke:#e9b943}
+.opening-copy{padding-top:134px;max-width:540px}
+.opening .eyebrow{color:#e8eaf3;font-size:9px;letter-spacing:.23em}
+.opening-to{margin:11px 0 57px;color:#eef0f6;font-size:10px;letter-spacing:.18em}
+.opening h1{margin:0 auto 17px;line-height:.93}
+.opening h1 .script-title{display:inline-block;color:#fbfbff;font-family:"Great Vibes",cursive;font-size:clamp(63px,9vw,88px);font-weight:400;letter-spacing:0;line-height:.92;text-shadow:0 2px 15px #eaf0ff20}
+.opening h1 .poster-title-large{display:inline-block;margin:1px 0 0;color:#efbd43;font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(60px,10.7vw,84px);font-weight:400;letter-spacing:.045em;line-height:.98;text-shadow:0 2px 0 #9f7627,0 9px 24px #101d3b40}
+.opening h1 .script-party{font-size:clamp(69px,9.5vw,94px);margin-top:-2px}
+.opening .poster-date{display:block;width:min(100%,410px);margin:23px auto 0;padding:8px 4px 9px;border-top:1px solid #e5e7f2cc;border-bottom:1px solid #e5e7f2cc;color:#efbd43;font-family:var(--sans);font-size:clamp(17px,3.3vw,24px);font-weight:700;line-height:1.25;letter-spacing:.04em;text-shadow:none}
+.opening .poster-date sup{font-size:.54em;vertical-align:super}
+.poster-divider{display:none}
+.opening-sub{margin:26px auto 17px;max-width:420px;color:#d8deef;font-size:11px;line-height:1.8;letter-spacing:.035em}
+.poster-activities{margin:0 auto 17px;color:#f4f3f5;font-size:11px;letter-spacing:.04em}
+.opening .button-gold{background:#f1c33c;border-color:#f9dc7a;color:#172343}
+.envelope{background:transparent}
+.env-back{background:#627fc2}.env-front{background:linear-gradient(145deg,#7894d0,#526db0)}.env-flap{background:#8198d0}.env-letter{background:#f1e6cb}
+.poster-frame .poster-gift>rect:not(.gift-hit-area){fill:#4d75b8}
+.poster-frame .poster-gift .gift-lid>rect{fill:url(#giftDots)}
+.confession{background:radial-gradient(ellipse at 50% 45%,#3b4e7d,#25365f 80%)}
+.date-scene{background:linear-gradient(135deg,#21345e,#304879 55%,#284a71)}
+.reveal-scene{background:#f3eee4}
+.reply-scene{background:radial-gradient(ellipse at center,#394c78,#1e2f56 75%)}
+.footer{background:#172447}
+@media(max-width:600px){
+ .opening-copy{padding-top:126px;max-width:calc(100% - 26px)}
+ .opening-to{margin-bottom:48px;font-size:8px}
+ .opening h1 .script-title{font-size:clamp(60px,17vw,72px)}
+ .opening h1 .poster-title-large{font-size:clamp(54px,15.5vw,64px)}
+ .opening h1 .script-party{font-size:clamp(65px,18vw,78px)}
+ .opening .poster-date{font-size:17px;margin-top:22px}
+ .opening-sub{margin-top:23px;font-size:10px}
+ .poster-activities{font-size:9px;letter-spacing:0}
+ .welcome-pill{font-size:9px}
+ .poster-frame .poster-pines{stroke-width:6}
+}

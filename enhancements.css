@@ -1,0 +1,42 @@
+/* Poster direction inspired by the supplied Christmas invitation reference. */
+:root{--night:#242a45;--gold:#e2bd6f;--cream:#fff2d7;--red:#bf234e;--green:#0a4651}
+.opening{min-height:1040px;display:block;padding:126px 22px 380px;text-align:center;isolation:isolate;background:radial-gradient(ellipse at 50% 30%,#303651 0,#242a45 55%,#20263e 100%)}
+.opening-backdrop .moon,.opening-backdrop .pine,.opening-backdrop .bokeh{display:none}
+.opening-copy{max-width:710px;margin:0 auto;padding:0;position:relative;z-index:4;text-align:center}
+.opening .eyebrow{color:#e4e0d8;font-size:10px;letter-spacing:.2em}
+.opening-to{margin:18px 0 9px;color:#d5d8e3;font-size:10px;letter-spacing:.2em}
+.opening h1{margin:0 auto 15px;line-height:1.22;font-weight:400}
+.script-title{display:inline-block;font-family:"Great Vibes",cursive;font-size:clamp(62px,9vw,104px);font-weight:400;color:#edc76d;letter-spacing:0;text-shadow:0 2px 0 #876a34,0 9px 30px #e3bd6b36}
+.poster-title{display:inline-block;margin-top:7px;color:#f4d486;font-family:var(--serif);font-size:clamp(24px,4vw,39px);font-weight:500;letter-spacing:.2em;text-shadow:0 3px 15px #edc76d33}
+.opening-sub{margin:12px auto 18px;color:#d5d2cd;font-family:var(--serif);font-size:12px;line-height:1.9;letter-spacing:.12em}
+.opening .button-gold{min-height:42px;padding-inline:24px;font-size:10px}
+
+
+.opening .poster-detail{margin:21px 0 0;color:#c8c6c5;font-family:var(--serif);font-size:10px;line-height:1.8;letter-spacing:.08em}
+.poster-garland{position:absolute;z-index:1;left:0;right:0;top:0;height:245px;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at -4% -24%,#17432d 0 25%,transparent 26%),radial-gradient(ellipse at 104% -24%,#17432d 0 25%,transparent 26%),radial-gradient(circle at 3% 15%,#d02a54 0 17px,transparent 18px),radial-gradient(circle at 97% 11%,#d52251 0 20px,transparent 21px),radial-gradient(circle at 95% 25%,#f0e8db 0 14px,transparent 15px),radial-gradient(circle at 5% 32%,#dcad51 0 13px,transparent 14px)}
+.poster-garland::before,.poster-garland::after{content:"";position:absolute;top:-110px;width:56%;height:245px;border-top:5px solid #bd9654;filter:drop-shadow(0 0 3px #dfbd78);}
+.poster-garland::before{left:-8%;border-radius:0 0 70% 0;transform:rotate(10deg);background:repeating-conic-gradient(from 230deg at 4% 5%,transparent 0 7deg,#31583b 7.5deg 10deg,transparent 11deg 17deg)}
+.poster-garland::after{right:-8%;border-radius:0 0 0 70%;transform:rotate(-10deg);background:repeating-conic-gradient(from 300deg at 96% 5%,transparent 0 7deg,#31583b 7.5deg 10deg,transparent 11deg 17deg)}
+.poster-garland i{position:absolute;z-index:2;top:95px;color:#f3d28a;font-size:26px;text-shadow:0 0 12px #e9ba5a}
+.poster-garland i:nth-child(1){left:5%;top:92px}.poster-garland i:nth-child(2){left:14%;top:33px;color:#cf264c;font-size:30px}.poster-garland i:nth-child(3){left:24%;top:135px}.poster-garland i:nth-child(4){right:13%;top:37px;color:#cc284d;font-size:30px}.poster-garland i:nth-child(5){right:5%;top:108px}.poster-garland i:nth-child(6){right:20%;top:145px;color:#fff;font-size:23px}.poster-garland i:nth-child(7){left:32%;top:45px}.poster-garland i:nth-child(8){right:31%;top:50px;color:#d12c55;font-size:22px}.poster-garland i:nth-child(9){left:1%;top:196px;color:#e1ad50}
+.ribbon-tree{position:absolute;z-index:1;bottom:-74px;left:50%;width:310px;height:390px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 8px 18px #0005)}
+.tree-stem{fill:none;stroke:#11aaba;stroke-width:21;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 5px 4px #071b2b99)}
+.tree-star{fill:#efc56d;stroke:#aa762a;stroke-width:3;stroke-linejoin:round}.tree-bauble{fill:#d3223d;stroke:#eac56e;stroke-width:2}.bauble-two,.bauble-four{fill:#d4a14e}
+.envelope{z-index:3;top:auto;right:auto;bottom:174px;left:50%;width:290px;height:194px;transform:translateX(-50%) rotate(-2deg);filter:drop-shadow(0 18px 24px #080b15aa)}
+.envelope:hover{transform:translateX(-50%) translateY(-5px) rotate(0) scale(1.02)}
+.envelope.is-open{transform:translateX(-50%) rotate(-2deg)}
+.env-back{background:#a9444b}.env-front{background:linear-gradient(145deg,#c45a57,#813b52)}.env-flap{background:#d27b67}.env-seal{background:#e3bf70;color:#7d3240}
+.scene-count{z-index:4;color:#d5c28f}
+.confession{background:radial-gradient(ellipse at center,#363c59 0,#242a45 66%)}
+.date-scene{background:linear-gradient(110deg,#20263f,#303651 56%,#3a3551)}
+.reveal-scene{background:#f0e7d8}.reveal-title .eyebrow{color:#96713e}.reveal-title h2 span{color:#a4444d}
+.story-card{background:#2b304b}.story-card::before{background:linear-gradient(0deg,#191e32 0%,#252a4388 48%,#15231b11),radial-gradient(ellipse at 55% 32%,#c1a46c,#5a6258 38%,#283149 74%)}
+.story-card:nth-child(2)::before{background:linear-gradient(0deg,#191e32,#292b4388 55%,transparent),radial-gradient(ellipse at 47% 34%,#d8a66b,#865341 40%,#2a3048 74%)}
+.story-card:nth-child(3)::before{background:linear-gradient(0deg,#191e32,#292b4388 55%,transparent),radial-gradient(ellipse at 47% 34%,#bd765e,#793b38 40%,#292c42 74%)}
+.reply-scene{background:radial-gradient(ellipse at center,#353b58,#21263f 64%)}
+.footer{background:#20263f}
+.story-trigger{position:absolute;z-index:1;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer}.story-content{z-index:2}.story-card.revealed .story-trigger{inset:auto 0 0;height:100px}
+
+@media(max-width:800px){.opening{min-height:1000px;padding-top:125px}.envelope{width:270px;height:184px}.ribbon-tree{width:295px}.script-title{font-size:clamp(62px,11vw,85px)}}
+@media(max-width:600px){.opening{min-height:100svh;min-height:940px;padding:112px 22px 365px;display:block}.opening-copy{margin:0 auto}.opening h1{font-size:42px}.script-title{font-size:68px;line-height:1.2}.poster-title{font-size:24px}.opening-sub{font-size:11px}.poster-garland{height:200px;background-size:auto}.poster-garland i:nth-child(3),.poster-garland i:nth-child(6){display:none}.envelope{position:absolute;top:auto;right:auto;bottom:156px;left:50%;width:min(76vw,300px);height:185px;margin:0;transform:translateX(-50%) rotate(-2deg)}.envelope:hover{transform:translateX(-50%) translateY(-4px)}.envelope.is-open{transform:translateX(-50%) rotate(-2deg)}.ribbon-tree{width:280px;height:345px;bottom:-71px}.scene-count{bottom:20px}.opening .poster-detail{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.film-grain{animation:none}}

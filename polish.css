@@ -1,0 +1,47 @@
+:root{--night:#20263f;--gold:#dcc187;--cream:#f4eddf;--red:#9e4350;--green:#1e524d}
+body{background:#20263f;color:#f3ecdf}
+.opening{min-height:1080px;background:radial-gradient(ellipse at 50% 34%,#30364e 0,#252a43 47%,#20263f 100%)}
+.opening::after{content:"";position:absolute;z-index:0;pointer-events:none;inset:83px 22px 22px;border:1px solid #dbc18440}
+.opening .eyebrow{color:#ded7c7;font-size:9px;letter-spacing:.28em}
+.opening-to{color:#bdc1cd;font-size:9px;letter-spacing:.25em}
+.opening h1{margin-top:6px;margin-bottom:20px}
+.script-title{font-size:clamp(68px,9.4vw,108px);color:#e1c27d;text-shadow:0 1px #fff1c255,0 7px 30px #e1c27d25}
+.poster-title{font-size:clamp(23px,3.5vw,34px);color:#f3e6c9;letter-spacing:.24em;text-shadow:none}
+.opening-sub{margin-top:21px;margin-bottom:24px;color:#d5d3ce;font-size:11px;letter-spacing:.16em;line-height:2.1}
+.opening .button-gold{background:#d9bf86;color:#24283b;box-shadow:0 5px 20px #d5b66b20;border:1px solid #f2e1b678;letter-spacing:.15em}
+.opening .button-gold:hover{background:#ead6a8}
+.poster-detail{position:relative;padding-top:17px!important;color:#c7c8cb!important;font-size:9px!important;letter-spacing:.14em!important}
+.poster-detail::before{content:"✦";position:absolute;top:-1px;left:50%;transform:translateX(-50%);color:#d9bd7e;font-size:10px}
+.poster-garland{height:230px;opacity:.96;background:radial-gradient(ellipse at -5% -28%,#173d2b 0 25%,transparent 26%),radial-gradient(ellipse at 105% -28%,#173d2b 0 25%,transparent 26%),radial-gradient(circle at 5% 27%,#bd294b 0 14px,transparent 15px),radial-gradient(circle at 95% 27%,#bd294b 0 16px,transparent 17px),radial-gradient(circle at 92% 42%,#e8dfd2 0 11px,transparent 12px),radial-gradient(circle at 8% 46%,#d4ad65 0 12px,transparent 13px)}
+.poster-garland::before,.poster-garland::after{top:-120px;width:55%;height:255px;border-top:1px solid #d0b374;filter:drop-shadow(0 0 2px #d6b66e)}
+.poster-garland::before{background:repeating-conic-gradient(from 227deg at 4% 4%,transparent 0 8deg,#34543a 8.5deg 10deg,transparent 10.5deg 18deg)}
+.poster-garland::after{background:repeating-conic-gradient(from 300deg at 96% 4%,transparent 0 8deg,#34543a 8.5deg 10deg,transparent 10.5deg 18deg)}
+.poster-garland i{font-style:normal;color:#e1c784;font-size:22px;text-shadow:0 0 10px #ebd39165}
+.poster-garland i:nth-child(2),.poster-garland i:nth-child(4),.poster-garland i:nth-child(8){font-size:24px;color:#bd294b;text-shadow:0 0 9px #bd294b63}
+.ribbon-tree{width:290px;height:365px;filter:drop-shadow(0 8px 15px #0c1425aa)}
+.tree-stem{stroke:#128f9a;stroke-width:18;filter:drop-shadow(0 2px 1px #75d4cd40)}
+.tree-star{fill:#d8b96f;stroke:#967342;stroke-width:2}
+.tree-bauble{stroke:#f0d796;stroke-width:1.5}
+.envelope{filter:drop-shadow(0 16px 20px #101525aa)}
+.env-letter{background:#eee5d3;color:#302d32;box-shadow:inset 0 0 0 1px #bc9f6966}
+.env-front{background:linear-gradient(145deg,#a64c50,#763b4a)}
+.env-flap{background:#b96561}
+.env-seal{background:#d7bd7d;color:#783d48;border:1px solid #f2dfad}
+.confession{background:radial-gradient(ellipse at 50% 48%,#2d344f,#20263f 72%)}
+.confession-copy,.reply-copy{color:#d0cfc9;line-height:2.35}
+.confession-heart{color:#aa5860}
+.date-scene{background:linear-gradient(120deg,#1d263d 0%,#25364a 52%,#23413f 100%)}
+.ticket{background:#eee6d7;border:1px solid #c9ae72;box-shadow:0 22px 55px #10152566}
+.ticket-main{background:linear-gradient(135deg,#f3ecdf,#e9dfce)}
+.reveal-scene{background:#eee7d9;color:#25293b}
+.reveal-title h2 span{color:#9c4a50}
+.story-card{border:1px solid #cfb77e;box-shadow:0 8px 22px #30304714}
+.story-card::before{filter:saturate(.82)}
+.story-content{background:#20263ff2}
+.reply-scene{background:radial-gradient(ellipse at 50% 40%,#333954,#20263f 73%)}
+.reply-scene h2 span{color:#e2c780}
+.reply-star{color:#e2c780}
+.button-quiet{border-color:#a79d86;color:#ede5d6}
+.footer{border-color:#d8c58b30;background:#1d233b}
+@media(max-width:800px){.opening{min-height:1040px}}
+@media(max-width:600px){.opening{min-height:970px;padding-top:118px}.opening::after{inset:73px 12px 12px}.script-title{font-size:67px}.poster-title{font-size:23px}.poster-garland{height:195px}.poster-garland i:nth-child(3),.poster-garland i:nth-child(6){display:none}.ribbon-tree{width:266px;height:335px;bottom:-67px}}
