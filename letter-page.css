@@ -164,6 +164,7 @@
   opacity: 1;
   filter: drop-shadow(0 10px 14px #111e3c73) drop-shadow(0 0 13px #f7f0cb2b);
 }
+.confession-lisianthus .petal-top-mobile { display: none; }
 .confession.is-active .confession-lisianthus.is-near {
   filter: drop-shadow(0 10px 14px #111e3c73) drop-shadow(0 0 16px #fff5d178);
 }
@@ -183,6 +184,9 @@
   .confession .step-navigation { margin-top: 20px; padding-top: 12px; }
   .confession .step-next { min-width: 0; }
   .confession-lisianthus { top: 66px; right: 22px; width: 110px; }
+  .confession-lisianthus .petal-top { display: none; }
+  .confession-lisianthus .petal-top-mobile { display: block; }
+  .confession-heart { display: none; }
 }
 @media (max-width: 380px) {
   .confession.page-step.is-active { padding: 85px 15px 22px; }
