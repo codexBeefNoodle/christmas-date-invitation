@@ -120,7 +120,7 @@
           <div class="countdown" :aria-label="config.countdown.ariaLabel"><div><b id="days">--</b><span>{{ config.ui.dateUnits.days }}</span></div><i>:</i><div><b id="hours">--</b><span>{{ config.ui.dateUnits.hours }}</span></div><i>:</i><div><b id="minutes">--</b><span>{{ config.ui.dateUnits.minutes }}</span></div><i>:</i><div><b id="seconds">--</b><span>{{ config.ui.dateUnits.seconds }}</span></div></div>
           <p class="date-stamp">{{ dateDisplay.year }} 年 {{ dateDisplay.monthNumber }} 月 {{ dateDisplay.day }} 日 <span>{{ dateDisplay.weekday }}</span></p>
         </div>
-        <div class="ticket-wrap"><div class="ticket"><div class="ticket-top"><span>{{ text(config.countdown.ticketTopLeft) }}</span><span>{{ text(config.countdown.ticketTopRight) }}</span></div><div class="ticket-main"><span class="ticket-label">{{ text(config.countdown.ticketLabel) }}</span><strong>{{ text(config.countdown.ticketTitle[0]) }}<br />{{ text(config.countdown.ticketTitle[1]) }}</strong><span class="ticket-date">{{ dateDisplay.ticket }}　・　{{ text(config.date.location) }}</span></div><div class="ticket-bottom"><span>{{ text(config.brand.musicCredit) }}</span><span class="ticket-code">♡　♡　♡</span></div></div><div class="ticket-caption">{{ text(config.countdown.ticketCaption) }}</div></div>
+        <div class="ticket-wrap" :class="{ 'is-admitted': ticketAdmitted, 'is-punching': ticketPunching }"><div class="ticket"><div class="ticket-top"><span>{{ text(config.countdown.ticketTopLeft) }}</span><span>{{ text(config.countdown.ticketTopRight) }}</span></div><div class="ticket-main"><span class="ticket-label">{{ text(config.countdown.ticketLabel) }}</span><button class="ticket-heart" type="button" :aria-label="text(ticketAdmitted ? config.countdown.ticketAdmittedAria : config.countdown.ticketPunchAria)" :aria-pressed="ticketAdmitted" @click="admitTicket"><span aria-hidden="true">{{ ticketAdmitted ? '✓' : '♡' }}</span></button><strong>{{ text(config.countdown.ticketTitle[0]) }}<br />{{ text(config.countdown.ticketTitle[1]) }}</strong><span class="ticket-date">{{ dateDisplay.ticket }}　・　{{ text(config.date.location) }}</span></div><div class="ticket-bottom"><span>{{ text(config.brand.musicCredit) }}</span><span class="ticket-code" :class="{ 'is-admitted': ticketAdmitted }" role="status" aria-live="polite">{{ ticketAdmitted ? text(config.countdown.ticketAdmittedLabel) : '♡　♡　♡' }}</span></div></div><div class="ticket-caption">{{ text(config.countdown.ticketCaption) }}</div></div>
         <div class="step-navigation"><button class="step-back" :data-go="previousPage('countdown')" type="button">{{ config.ui.previous }}</button><button class="step-next" :data-go="nextPage('countdown')" type="button">{{ config.ui.nextPrefix }}{{ pageLabel(nextPage('countdown')) }} <span>{{ config.ui.nextArrow }}</span></button></div>
       </section>
 
@@ -400,6 +400,15 @@ const pageFromHash = () => {
   return Number.isInteger(page) && page >= 0 && page < config.navigation.pages.length ? page : 0
 }
 const currentPage = ref(pageFromHash())
+const ticketAdmitted = ref(false)
+const ticketPunching = ref(false)
+let ticketPunchTimer
+function admitTicket() {
+  if (ticketAdmitted.value) return
+  ticketAdmitted.value = true
+  ticketPunching.value = true
+  ticketPunchTimer = window.setTimeout(() => { ticketPunching.value = false }, 900)
+}
 const sidebarOpen = ref(false)
 const musicPlaying = ref(false)
 let stopMusic
@@ -959,6 +968,7 @@ onMounted(() => {
   }
 })
 onUnmounted(() => {
+  window.clearTimeout(ticketPunchTimer)
   stopTreeLightingSound?.()
   document.removeEventListener('pointerdown', onFirstMusicInteraction)
   document.removeEventListener('keydown', onFirstMusicInteraction)
