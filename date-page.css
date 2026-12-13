@@ -226,17 +226,31 @@
 .ticket-wrap.is-admitted .ticket-heart {
   border-color: #d1b275;
   color: #ffe2a5;
-  background: radial-gradient(circle, #32476f 0 60%, #21355f 64%, #d0ad73 70%, #f9ebc8 78%);
-  box-shadow: inset 0 2px 6px #0b193c8c, 0 0 0 2px #fff3d582;
+  background: radial-gradient(circle at 33% 26%, #52688e, #263a63 56%, #182b50 100%);
+  box-shadow: inset 0 2px 5px #0b193c9c, inset 0 0 0 2px #f2d9a463, 0 0 0 2px #fff3d582, 0 3px 9px #2b38535e;
 }
-.ticket-wrap.is-admitted .ticket-heart span { font-size: 17px; }
+.ticket-approval-mark {
+  position: relative;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px #0c1b3e90);
+}
+.ticket-approval-mark path {
+  fill: none;
+  stroke: url(#ticket-approval-gold);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .ticket-code.is-admitted {
-  padding: 4px 6px;
+  padding: 4px 10px;
   border-block: 1px solid #ae6265;
   color: #9c4753;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .18em;
   white-space: nowrap;
   transform: rotate(-3deg);
 }
