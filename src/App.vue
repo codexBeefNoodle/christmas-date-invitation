@@ -492,11 +492,12 @@ const dateDisplay = {
   day: dateParts.day,
   ordinal: ordinal(dateParts.day),
   monthEnglish: new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: 'long' }).format(new Date(config.date.countdownAt)).toUpperCase(),
+  monthShort: new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: 'short' }).format(new Date(config.date.countdownAt)).toUpperCase(),
   weekday: new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', weekday: 'long' }).format(new Date(config.date.countdownAt)),
   short: `${dateParts.month} 月 ${dateParts.day} 日`,
   ticket: `${new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: 'short' }).format(new Date(config.date.countdownAt)).toUpperCase()} ${dateParts.day}, ${dateParts.year}`,
 }
-const text = (value) => formatCardText(value, { ...config.people, shortDate: dateDisplay.short, day: dateDisplay.day })
+const text = (value) => formatCardText(value, { ...config.people, shortDate: dateDisplay.short, day: dateDisplay.day, monthShort: dateDisplay.monthShort })
 const pageNumber = (page) => String(page + 1).padStart(2, '0')
 const pageIndex = (key) => config.navigation.pages.findIndex((page) => page.key === key)
 const pageLabel = (index) => text(config.navigation.pages[index]?.label ?? '')
