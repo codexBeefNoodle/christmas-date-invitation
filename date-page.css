@@ -183,22 +183,71 @@
   background: linear-gradient(135deg, #fff9edb3, #f1e7d3a8);
   text-align: left;
 }
-.ticket-main::after {
-  content: "♡";
+.ticket-heart {
   position: absolute;
   top: 20px;
   right: 21px;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #b99a62;
+  border-radius: 50%;
+  color: #a65058;
+  background: radial-gradient(circle at 35% 28%, #fff6df, #efd9ad 78%);
+  box-shadow: inset 0 1px #fffaf0, 0 3px 8px #87674238;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.ticket-heart:hover { transform: rotate(-9deg) scale(1.06); box-shadow: inset 0 1px #fffaf0, 0 5px 14px #87674260; }
+.ticket-heart:focus-visible { outline: 2px solid #a65058; outline-offset: 4px; }
+.ticket-heart span { position: relative; z-index: 1; }
+.ticket-heart::after {
+  content: "♡";
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  display: grid;
+  place-items: center;
   border: 1px solid #b99a62;
   border-radius: 50%;
   color: #a65058;
   background: #f4e6c9;
-  font-family: Georgia, serif;
-  font-size: 19px;
-  transform: rotate(-12deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.ticket-wrap.is-punching .ticket-heart::after { animation: ticket-punched-disc .85s cubic-bezier(.24,.56,.34,1) both; }
+.ticket-wrap.is-punching .ticket { animation: ticket-admission-touch .48s ease-out both; }
+.ticket-wrap.is-admitted .ticket-heart {
+  border-color: #d1b275;
+  color: #ffe2a5;
+  background: radial-gradient(circle, #32476f 0 60%, #21355f 64%, #d0ad73 70%, #f9ebc8 78%);
+  box-shadow: inset 0 2px 6px #0b193c8c, 0 0 0 2px #fff3d582;
+}
+.ticket-wrap.is-admitted .ticket-heart span { font-size: 17px; }
+.ticket-code.is-admitted {
+  padding: 4px 6px;
+  border-block: 1px solid #ae6265;
+  color: #9c4753;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+@keyframes ticket-punched-disc {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
+  35% { opacity: 1; transform: translate(7px, -4px) rotate(17deg) scale(.94); }
+  100% { opacity: 0; transform: translate(37px, 46px) rotate(90deg) scale(.78); }
+}
+@keyframes ticket-admission-touch {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(3px); }
 }
 .ticket-label {
   color: #947345;
@@ -280,7 +329,7 @@
   .ticket-wrap { width: min(100%, 330px); }
   .ticket { padding: 16px 18px 14px; }
   .ticket-main { min-height: 172px; margin: 12px 0 10px; padding: 18px 17px 17px; }
-  .ticket-main::after { top: 14px; right: 14px; width: 28px; height: 28px; font-size: 16px; }
+  .ticket-heart { top: 10px; right: 9px; width: 44px; height: 44px; font-size: 20px; }
   .ticket-main strong { margin: 14px 0 12px; font-size: 22px; }
   .ticket-caption { padding-top: 10px; font-size: 7px; }
   .date-scene > .step-navigation { padding-top: 12px; }
@@ -298,4 +347,6 @@
 @media (prefers-reduced-motion: reduce) {
   .date-scene.page-step::after { animation: none; }
   .ticket-wrap { transition: none; }
+  .ticket-wrap.is-punching .ticket,
+  .ticket-wrap.is-punching .ticket-heart::after { animation: none; }
 }
