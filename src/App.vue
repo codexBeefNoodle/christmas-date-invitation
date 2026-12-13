@@ -112,7 +112,6 @@
           <p class="confession-copy"><template v-for="(line, index) in config.confession.copy" :key="index">{{ text(line) }}<br v-if="index < config.confession.copy.length - 1" /></template></p>
           <div class="confession-seal" aria-hidden="true">{{ text(config.confession.seal) }}</div>
           <div class="step-navigation"><button class="step-back" :data-go="previousPage('confession')" type="button">{{ config.ui.previous }}</button><span>{{ pageNumber(pageIndex('confession')) }} / {{ pageNumber(config.navigation.pages.length - 1) }}</span><button class="step-next" :data-go="nextPage('confession')" type="button">{{ config.ui.nextPrefix }}{{ pageLabel(nextPage('confession')) }} <span>{{ config.ui.nextArrow }}</span></button></div>
-          <span class="confession-heart" aria-hidden="true">♡</span>
         </div>
       </section>
 
