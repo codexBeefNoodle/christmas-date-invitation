@@ -12,7 +12,7 @@
     radial-gradient(circle at 14% 18%, #e2c87866 0 1px, transparent 3px),
     radial-gradient(circle at 82% 27%, #dce7ff88 0 1px, transparent 3px),
     radial-gradient(circle at 24% 78%, #dce7ff55 0 2px, transparent 4px),
-    radial-gradient(ellipse at 50% 41%, #435987 0, #314673 48%, #22355f 80%, #182a50 100%);
+    radial-gradient(ellipse at 50% 40%, #465c89 0, #314673 46%, #22355f 80%, #182a50 100%);
 }
 .confession.page-step::before {
   z-index: 0;
@@ -36,16 +36,18 @@
   max-width: 630px;
   margin: auto;
   padding: clamp(45px, 6vh, 63px) clamp(26px, 5vw, 58px) 31px;
-  border: 1px solid #f3dfa06e;
-  background: linear-gradient(150deg, #ffffff13 0%, #7789b710 37%, #12285120 100%);
-  box-shadow: 0 25px 70px #07143242, inset 0 1px 0 #ffffff29;
+  border: 1px solid #e9d39a82;
+  background:
+    radial-gradient(circle at 17% 0, #f8e7bc16, transparent 44%),
+    linear-gradient(155deg, #8496bb23 0%, #40578320 48%, #152c5438 100%);
+  box-shadow: 0 26px 74px #0714324d, inset 0 1px 0 #fff9dc3d, inset 0 -1px 0 #0f234047;
   text-align: center;
   animation: letter-arrive .7s cubic-bezier(.2,.75,.25,1) both;
 }
 .confession-inner::before {
   z-index: 0;
   inset: 10px;
-  border: 1px solid #e5d8b442;
+  border: 1px solid #e5d8b457;
   background: none;
   box-shadow: none;
   pointer-events: none;
@@ -68,7 +70,17 @@
   margin: 0;
   color: #efd79e;
   font-size: 10px;
-  letter-spacing: .23em;
+  letter-spacing: .27em;
+  text-transform: uppercase;
+}
+.confession-inner .eyebrow::before {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 1px;
+  margin: 0 auto 18px;
+  background: linear-gradient(90deg, transparent, #f0d69c, transparent);
+  box-shadow: 0 0 9px #f0d69c65;
 }
 .confession-name {
   margin: 23px 0 0;
@@ -77,27 +89,29 @@
   line-height: 1.4;
   letter-spacing: .2em;
 }
+.confession-name:empty { display: none; }
 .confession-inner h2 {
-  margin: 12px 0 0;
+  margin: 24px 0 0;
   color: #fffdf8;
-  font-size: clamp(43px, 5vw, 60px);
-  line-height: 1.42;
-  letter-spacing: .1em;
+  font-size: clamp(41px, 5vw, 57px);
+  line-height: 1.34;
+  letter-spacing: .075em;
   text-shadow: 0 5px 24px #101f4988;
 }
 .confession-inner h2 em {
-  color: #f4d283;
+  color: #f5d99c;
   font-style: normal;
-  text-shadow: 0 3px 20px #e7bd6650;
+  letter-spacing: .035em;
+  text-shadow: 0 3px 18px #e7bd6640;
 }
 .confession-copy {
-  max-width: 460px;
-  margin: 25px auto 0;
+  max-width: 440px;
+  margin: 29px auto 0;
   color: #ebedf5;
   font-family: var(--serif);
-  font-size: 13px;
-  line-height: 2.15;
-  letter-spacing: .065em;
+  font-size: 13.5px;
+  line-height: 2.05;
+  letter-spacing: .045em;
   text-wrap: pretty;
 }
 .confession-seal {
@@ -109,8 +123,8 @@
   gap: 12px;
   width: max-content;
   max-width: 100%;
-  margin: 22px auto 0;
-  padding: 14px 18px 0;
+  margin: 26px auto 0;
+  padding: 16px 18px 0;
   border-top: 1px solid #ead7a880;
   color: #f3d88f;
   font-family: var(--serif);
@@ -122,20 +136,23 @@
 .confession .step-navigation {
   width: 100%;
   max-width: none;
-  margin: 24px auto 0;
-  padding-top: 16px;
+  margin: 26px auto 0;
+  padding-top: 18px;
   border-top: 1px solid #dfd8ca43;
 }
 .confession .step-navigation > span { color: #e3d5b5; }
 .confession .step-back { color: #ecedf4; }
 .confession .step-next {
   min-width: 215px;
+  min-height: 44px;
   border: 1px solid #eed7a0;
   color: #23345b;
   background: linear-gradient(120deg, #f7e3ad, #dcb66d);
   box-shadow: inset 0 1px #fff9df, 0 8px 20px #0d1c3a4d;
 }
 .confession .step-next:hover { background: linear-gradient(120deg, #fff0c7, #e8c580); }
+.confession .step-next:focus-visible,
+.confession .step-back:focus-visible { outline: 2px solid #fff3c6; outline-offset: 4px; }
 .confession .step-next span { color: #23345b; }
 .confession-lisianthus {
   z-index: 3;
@@ -213,13 +230,14 @@
 @media (max-width: 700px) {
   .confession.page-step.is-active { padding: 105px 22px 32px; }
   .confession.page-step::before { inset: 16px 12px; }
-  .confession-inner { padding: 48px 28px 26px; }
+  .confession-inner { padding: 46px 28px 27px; }
   .confession-inner .eyebrow { font-size: 9px; }
+  .confession-inner .eyebrow::before { width: 42px; margin-bottom: 15px; }
   .confession-name { margin-top: 16px; font-size: 18px; }
-  .confession-inner h2 { font-size: clamp(37px, 9vw, 49px); }
-  .confession-copy { margin-top: 21px; font-size: 11px; line-height: 2.05; }
+  .confession-inner h2 { margin-top: 20px; font-size: clamp(33px, 8.2vw, 47px); }
+  .confession-copy { margin-top: 24px; font-size: 12px; line-height: 1.95; }
   .confession-seal { margin-top: 17px; padding-top: 11px; font-size: 10px; }
-  .confession .step-navigation { margin-top: 20px; padding-top: 12px; }
+  .confession .step-navigation { margin-top: 21px; padding-top: 14px; }
   .confession .step-next { min-width: 0; }
   .confession-lisianthus { top: 66px; right: 22px; width: 110px; }
   .confession-lisianthus .petal-top { display: none; }
@@ -231,8 +249,8 @@
   .confession-inner::after { inset: 15px; }
   .confession-inner .eyebrow { font-size: 8px; letter-spacing: .14em; }
   .confession-name { margin-top: 13px; font-size: 17px; }
-  .confession-inner h2 { margin-top: 8px; font-size: 36px; line-height: 1.36; }
-  .confession-copy { margin-top: 16px; font-size: 11px; line-height: 1.85; }
+  .confession-inner h2 { margin-top: 18px; font-size: 32px; line-height: 1.3; }
+  .confession-copy { margin-top: 19px; font-size: 11.5px; line-height: 1.85; }
   .confession-seal { margin-top: 13px; font-size: 9px; }
   .confession .step-navigation { margin-top: 16px; }
   .confession .step-navigation > span { display: none; }
