@@ -89,6 +89,7 @@
           <path class="lisianthus-petal petal-back-left" d="M90 111C55 117 28 96 31 72c2-20 18-32 36-29 13 2 19 13 23 27 3 13 4 27 0 41z"/>
           <path class="lisianthus-petal petal-back-right" d="M91 111c33 8 61-12 64-36 3-20-12-34-30-35-16-1-27 12-31 29-4 14-6 30-3 42z"/>
           <path class="lisianthus-petal petal-top" d="M62 58C54 36 68 22 81 29c8-12 21-13 29-2 13-8 29 6 21 24-7 19-18 30-39 45-17-14-24-22-30-38z"/>
+          <path class="lisianthus-petal petal-top-mobile" d="M62 66C58 50 65 32 79 27c12-6 27-7 40-1 14 6 19 22 13 38-7 16-22 28-40 33-17-7-26-18-30-31z"/>
           <path class="lisianthus-rim" d="M35 75c-1-12 6-20 16-23 7-2 12-1 17 2m61-8c11-4 21 5 22 17m-83-29c4-7 10-9 16-5 6-8 16-11 25-2 7-4 16 0 20 6"/>
           <path class="lisianthus-petal petal-front-left" d="M92 113C69 118 47 110 43 92c-4-17 8-31 22-29 10 1 18 11 27 23 8 12 8 20 0 27z"/>
           <path class="lisianthus-petal petal-front-right" d="M91 114c23 6 44-4 47-21 3-15-6-30-21-31-12 0-20 12-26 25-5 12-6 20 0 27z"/>
