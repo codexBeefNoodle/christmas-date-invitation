@@ -45,7 +45,7 @@ const itinerary = [
 
 export const cardConfig = {
   meta: {
-    title: '聖誕節邀請卡',
+    title: '2026聖誕活動邀請',
     description: '{sender}寫給{recipient}的聖誕約會邀請函。',
   },
   people: {
