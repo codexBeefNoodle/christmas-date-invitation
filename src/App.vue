@@ -390,6 +390,7 @@
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { startChristmasMusic } from './christmasMusic.js'
 import { playTreeLightingSound } from './treeLightingSound.js'
+import { playGiftBellSound } from './giftBellSound.js'
 import { googleCalendarUrl } from './calendar.js'
 import { cardConfig, formatCardText } from './config.js'
 const config = cardConfig
@@ -446,6 +447,7 @@ async function toggleMusic() {
 }
 const replyText = ref('')
 const giftPhase = ref('idle')
+let stopGiftBellSound
 const residentsCelebrating = ref(false)
 const residentPetals = [
   { x: -112, y: -70, fallX: -145, fallY: 76, rotate: -160, delay: 0, color: '#f7d5c5' },
@@ -702,6 +704,8 @@ function goTo(index, push = true) {
     envelopeTimer = undefined
   }
   if (target === pageIndex('gift') || currentPage.value === pageIndex('gift')) {
+    stopGiftBellSound?.()
+    stopGiftBellSound = undefined
     giftPhase.value = 'idle'
     residentsCelebrating.value = false
   }
@@ -769,7 +773,10 @@ function handleClick(event) {
     return
   }
   if (event.target.closest('#gift-reveal')) {
-    if (giftPhase.value === 'idle') giftPhase.value = 'santa'
+    if (giftPhase.value === 'idle') {
+      stopGiftBellSound = playGiftBellSound()
+      giftPhase.value = 'santa'
+    }
     return
   }
   if (event.target.closest('#gift-residents-celebrate')) {
@@ -968,6 +975,7 @@ onMounted(() => {
   }
 })
 onUnmounted(() => {
+  stopGiftBellSound?.()
   window.clearTimeout(ticketPunchTimer)
   stopTreeLightingSound?.()
   document.removeEventListener('pointerdown', onFirstMusicInteraction)
