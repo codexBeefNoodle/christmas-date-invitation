@@ -57,7 +57,7 @@ export const cardConfig = {
   date: {
     // 修改這個時間即可同步更新日期顯示、星期、回覆文字和倒數。
     countdownAt: '2026-12-20T00:00:00+08:00',
-    location: 'TAIWAN',
+    location: 'TAINAN',
   },
   calendar: {
     // 約會時間未定，先建立 12/20 全天事件；日期沿用上方 countdownAt。
