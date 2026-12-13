@@ -150,7 +150,7 @@ export const cardConfig = {
     ticketTopRight: '{sender} × {recipient}',
     ticketLabel: 'ONE DAY, ONE STORY',
     ticketTitle: ['想和{recipient}', '度過美好的聖誕節!'],
-    ticketCaption: 'SCENE {day}　／　TAKE US TOGETHER',
+    ticketCaption: '{monthShort} {day}　／　OUR STORY CONTINUES',
   },
   itinerary,
   reply: {
