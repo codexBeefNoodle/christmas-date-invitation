@@ -160,7 +160,35 @@
   right: max(5%, calc(50% - 390px));
   width: clamp(135px, 13vw, 170px);
   opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
   filter: drop-shadow(0 10px 14px #111e3c73) drop-shadow(0 0 13px #f7f0cb2b);
+}
+.confession-lisianthus:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 10px 14px #111e3c73) drop-shadow(0 0 18px #fff2cfa8);
+}
+.lisianthus-falling-petal {
+  position: absolute;
+  z-index: 4;
+  width: var(--petal-size);
+  height: calc(var(--petal-size) + 5px);
+  border: 1px solid #e1eacb;
+  border-radius: 75% 18% 75% 20%;
+  background: linear-gradient(145deg, #fffef4, #f4f7e9 60%, #dce9c9);
+  box-shadow: 0 2px 5px #182d5252, inset 1px 1px 2px #ffffffbd;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: lisianthus-petal-drift 2.2s var(--fall-delay) cubic-bezier(.25, .54, .42, 1) both;
+}
+@keyframes lisianthus-petal-drift {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-20deg) scale(.65); }
+  12% { opacity: .94; }
+  28% { transform: translate3d(var(--sway-x), -13px, 0) rotate(28deg) scale(1); }
+  75% { opacity: .9; }
+  100% { opacity: 0; transform: translate3d(var(--fall-x), var(--fall-y), 0) rotate(var(--fall-rotate)) scale(.8); }
 }
 .confession-lisianthus .petal-top-mobile { display: none; }
 .confession.is-active .confession-lisianthus.is-near {
@@ -263,6 +291,7 @@
   .confession-lisianthus { top: 54px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .lisianthus-falling-petal { display: none; }
   .confession-inner,
   .confession.is-active .confession-lisianthus,
   .confession.is-active .confession-lisianthus .lisianthus-petal,
