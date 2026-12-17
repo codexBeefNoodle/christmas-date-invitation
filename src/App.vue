@@ -75,7 +75,8 @@
       </section>
 
       <section class="confession scene page-step" id="confession" :data-page="pageIndex('confession')" v-show="currentPage === pageIndex('confession')" :class="{ 'is-active': currentPage === pageIndex('confession') }" :aria-label="text(config.confession.ariaLabel)" :aria-hidden="currentPage !== pageIndex('confession')">
-        <svg class="confession-lisianthus" viewBox="0 0 180 220" aria-hidden="true" focusable="false">
+        <svg class="confession-lisianthus" viewBox="0 0 180 220" role="button" tabindex="0" focusable="true" :aria-label="text(config.confession.flowerPetalAria)" @click.stop="scatterFlowerPetals" @keydown.enter.prevent="scatterFlowerPetals" @keydown.space.prevent="scatterFlowerPetals">
+          <rect width="180" height="220" fill="transparent" pointer-events="all" />
           <defs>
             <linearGradient id="lisianthus-petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef5"/><stop offset=".5" stop-color="#f4f6e7"/><stop offset="1" stop-color="#d9e6c7"/></linearGradient>
             <radialGradient id="lisianthus-cup"><stop stop-color="#fffdf2"/><stop offset=".6" stop-color="#edf3d9"/><stop offset="1" stop-color="#cbdcac"/></radialGradient>
@@ -105,6 +106,7 @@
           <path class="lisianthus-soft-rim" d="M51 94c8 11 22 17 39 18m41-18c-9 11-22 17-39 18M81 84c3-5 7-7 11-7s8 2 11 7"/>
           <path class="lisianthus-spiral" d="M79 95c3-7 9-10 15-8 7 2 8 8 4 12-3 3-9 3-12 0-3-3-1-7 3-8"/>
         </svg>
+        <span v-for="petal in flowerPetals" :key="petal.id" class="lisianthus-falling-petal" :style="{ left: petal.x + 'px', top: petal.y + 'px', '--fall-x': petal.dx + 'px', '--fall-y': petal.dy + 'px', '--sway-x': petal.sway + 'px', '--fall-rotate': petal.rotate + 'deg', '--fall-delay': petal.delay + 'ms', '--petal-size': petal.size + 'px' }" aria-hidden="true"></span>
         <div class="confession-inner">
           <p class="eyebrow">{{ text(config.confession.credit) }}</p>
           <p class="confession-name">{{ text(config.confession.salutation) }}</p>
@@ -402,6 +404,30 @@ const pageFromHash = () => {
   return Number.isInteger(page) && page >= 0 && page < config.navigation.pages.length ? page : 0
 }
 const currentPage = ref(pageFromHash())
+const flowerPetals = ref([])
+let flowerPetalTimer
+let flowerPetalId = 0
+function scatterFlowerPetals() {
+  if (currentPage.value !== pageIndex('confession')) return
+  const flower = document.querySelector('.confession-lisianthus')
+  const page = document.querySelector('#confession')
+  if (!flower || !page) return
+  const flowerBounds = flower.getBoundingClientRect()
+  const pageBounds = page.getBoundingClientRect()
+  flowerPetals.value = Array.from({ length: 13 }, (_, index) => ({
+    id: ++flowerPetalId,
+    x: flowerBounds.left - pageBounds.left + page.scrollLeft + flowerBounds.width * (.33 + Math.random() * .34),
+    y: flowerBounds.top - pageBounds.top + page.scrollTop + flowerBounds.height * (.3 + Math.random() * .14),
+    dx: -75 + Math.random() * 150,
+    dy: 125 + Math.random() * 125,
+    sway: -18 + Math.random() * 36,
+    rotate: (index % 2 ? 1 : -1) * (100 + Math.random() * 220),
+    delay: Math.random() * 230,
+    size: 7 + Math.random() * 5,
+  }))
+  window.clearTimeout(flowerPetalTimer)
+  flowerPetalTimer = window.setTimeout(() => { flowerPetals.value = [] }, 2700)
+}
 const ticketAdmitted = ref(false)
 const ticketPunching = ref(false)
 let ticketPunchTimer
@@ -718,6 +744,10 @@ function goTo(index, push = true) {
     giftPhase.value = 'idle'
     residentsCelebrating.value = false
   }
+  if (currentPage.value === pageIndex('confession')) {
+    window.clearTimeout(flowerPetalTimer)
+    flowerPetals.value = []
+  }
   if (target === pageIndex('cover')) {
     document.querySelector('#envelope')?.classList.remove('is-open')
     const openButton = document.querySelector('#open-envelope')
@@ -984,6 +1014,7 @@ onMounted(() => {
   }
 })
 onUnmounted(() => {
+  window.clearTimeout(flowerPetalTimer)
   stopGiftBellSound?.()
   window.clearTimeout(ticketPunchTimer)
   stopTreeLightingSound?.()
