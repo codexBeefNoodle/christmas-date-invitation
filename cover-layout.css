@@ -1,0 +1,28 @@
+/* Use a few well-spaced ornaments as a frame for the invitation. */
+#opening .poster-gift:nth-child(1),
+#opening .poster-gift:nth-child(4),
+#opening .poster-ornament:nth-child(n+3):nth-child(-n+6),
+#opening .poster-star:nth-child(2),
+#opening .poster-star:nth-child(5),
+#opening .poster-snowflake:nth-child(2),
+#opening .poster-snowflake:nth-child(3) { display: none; }
+
+#opening .poster-frame .poster-gift { opacity: .8; }
+#opening .poster-frame .poster-pines { opacity: .48; }
+#opening .poster-frame .poster-snowflakes { opacity: .58; }
+#opening .poster-frame .poster-ornament { opacity: .78; }
+
+#opening .opening-copy { width: min(100%, 520px); }
+#opening .poster-date { width: min(100%, 400px); }
+#opening .opening-sub { width: min(90%, 31em); }
+#opening .poster-activities { margin-top: clamp(20px, 3svh, 29px); }
+#opening .opening-copy > #open-envelope { margin-top: clamp(30px, 4.5svh, 42px); }
+
+@media (max-width: 700px) {
+  #opening .opening-copy { width: min(100%, 370px); }
+  #opening .poster-frame .poster-gift { opacity: .82; }
+  #opening .poster-frame .poster-pines { opacity: .42; }
+  #opening .poster-frame .poster-ornament { opacity: .72; }
+  #opening .poster-date { width: min(100%, 360px); }
+  #opening .opening-sub { width: min(92%, 30em); }
+}
