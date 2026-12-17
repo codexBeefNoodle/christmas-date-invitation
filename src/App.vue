@@ -406,6 +406,7 @@ const pageFromHash = () => {
 const currentPage = ref(pageFromHash())
 const flowerPetals = ref([])
 let flowerPetalTimer
+let flowerNodTimer
 let flowerPetalId = 0
 function scatterFlowerPetals() {
   if (currentPage.value !== pageIndex('confession')) return
@@ -414,6 +415,11 @@ function scatterFlowerPetals() {
   if (!flower || !page) return
   const flowerBounds = flower.getBoundingClientRect()
   const pageBounds = page.getBoundingClientRect()
+  flower.classList.remove('is-nodding')
+  void flower.getBoundingClientRect()
+  flower.classList.add('is-nodding')
+  window.clearTimeout(flowerNodTimer)
+  flowerNodTimer = window.setTimeout(() => flower.classList.remove('is-nodding'), 1050)
   flowerPetals.value = Array.from({ length: 13 }, (_, index) => ({
     id: ++flowerPetalId,
     x: flowerBounds.left - pageBounds.left + page.scrollLeft + flowerBounds.width * (.33 + Math.random() * .34),
@@ -422,11 +428,11 @@ function scatterFlowerPetals() {
     dy: 125 + Math.random() * 125,
     sway: -18 + Math.random() * 36,
     rotate: (index % 2 ? 1 : -1) * (100 + Math.random() * 220),
-    delay: Math.random() * 230,
+    delay: 250 + Math.random() * 180,
     size: 7 + Math.random() * 5,
   }))
   window.clearTimeout(flowerPetalTimer)
-  flowerPetalTimer = window.setTimeout(() => { flowerPetals.value = [] }, 2700)
+  flowerPetalTimer = window.setTimeout(() => { flowerPetals.value = [] }, 2900)
 }
 const ticketAdmitted = ref(false)
 const ticketPunching = ref(false)
@@ -746,7 +752,9 @@ function goTo(index, push = true) {
   }
   if (currentPage.value === pageIndex('confession')) {
     window.clearTimeout(flowerPetalTimer)
+    window.clearTimeout(flowerNodTimer)
     flowerPetals.value = []
+    document.querySelector('.confession-lisianthus')?.classList.remove('is-nodding')
   }
   if (target === pageIndex('cover')) {
     document.querySelector('#envelope')?.classList.remove('is-open')
@@ -1015,6 +1023,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   window.clearTimeout(flowerPetalTimer)
+  window.clearTimeout(flowerNodTimer)
   stopGiftBellSound?.()
   window.clearTimeout(ticketPunchTimer)
   stopTreeLightingSound?.()
