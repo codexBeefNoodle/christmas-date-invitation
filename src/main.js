@@ -18,5 +18,6 @@ import '../date-page.css'
 import '../letter-page.css'
 import '../museum-page.css'
 import '../dinner-page.css'
+import '../mobile-performance.css'
 
 createApp(App).mount('#app')
