@@ -391,6 +391,7 @@ import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { startChristmasMusic } from './christmasMusic.js'
 import { playTreeLightingSound } from './treeLightingSound.js'
 import { playGiftBellSound } from './giftBellSound.js'
+import { playFireworksSound } from './fireworksSound.js'
 import { googleCalendarUrl } from './calendar.js'
 import { cardConfig, formatCardText } from './config.js'
 const config = cardConfig
@@ -488,6 +489,7 @@ let fireworksParticles = []
 let fireworksLastLaunch = 0
 let fireworksEndTimer
 let fireworksFadeTimer
+let fireworksSound
 const decorationResetTimers = new WeakMap()
 const dateParts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
   timeZone: 'Asia/Taipei', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -515,6 +517,8 @@ const pageLabel = (index) => text(config.navigation.pages[index]?.label ?? '')
 const nextPage = (key) => Math.min(config.navigation.pages.length - 1, pageIndex(key) + 1)
 const previousPage = (key) => Math.max(0, pageIndex(key) - 1)
 function stopFireworks() {
+  fireworksSound?.stop()
+  fireworksSound = undefined
   window.clearTimeout(fireworksEndTimer)
   window.clearTimeout(fireworksFadeTimer)
   fireworksActive.value = false
@@ -530,6 +534,8 @@ function stopFireworks() {
   fireworksLastLaunch = 0
 }
 function finishFireworks() {
+  fireworksSound?.stop()
+  fireworksSound = undefined
   fireworksEndTimer = undefined
   fireworksActive.value = false
   if (fireworksFrame) window.cancelAnimationFrame(fireworksFrame)
@@ -547,6 +553,8 @@ function finishFireworks() {
 }
 function startFireworks() {
   if (fireworksActive.value) return
+  fireworksSound?.stop()
+  fireworksSound = playFireworksSound()
   calendarPromptOpen.value = false
   snowballActive.value = false
   window.clearTimeout(fireworksEndTimer)
@@ -581,6 +589,7 @@ function startFireworks() {
     window.addEventListener('resize', resize, { passive: true })
     resize()
     const burst = (x, y, colorIndex, pattern = 'chrysanthemum') => {
+      fireworksSound?.burst(pattern === 'willow' ? 0.8 : 1)
       const count = 92 + Math.floor(Math.random() * 25)
       const ring = pattern === 'ring'
       const willow = pattern === 'willow'
