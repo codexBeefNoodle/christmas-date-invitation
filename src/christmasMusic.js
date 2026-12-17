@@ -1,81 +1,79 @@
-// Original holiday orchestral miniature, synthesized locally with Web Audio.
-const stepSeconds = 0.25
-const melody = [
-  659, 784, 880, 784, 659, 587, 523, 0,
-  587, 659, 784, 659, 587, 523, 493.88, 0,
-  523, 659, 698.46, 784, 698.46, 659, 587, 0,
-  587, 784, 880, 784, 698.46, 587, 523, 0,
-  659, 784, 988, 880, 784, 659, 587, 0,
-  523, 659, 784, 880, 784, 659, 523, 0,
-  587, 698.46, 880, 784, 698.46, 587, 523, 0,
-  587, 784, 880, 988, 880, 784, 659, 523,
+// Original acoustic holiday pop loop, synthesized locally with Web Audio.
+const beat = 60 / 96
+const bars = [
+  [[55, 59, 62, 67], 43, [74, 0, 76, 79, 76, 74, 71, 0]],
+  [[52, 55, 59, 64], 40, [71, 0, 74, 76, 74, 71, 67, 0]],
+  [[48, 52, 55, 60], 36, [72, 0, 74, 76, 79, 76, 74, 0]],
+  [[50, 54, 57, 62], 38, [69, 0, 71, 74, 76, 74, 71, 0]],
+  [[55, 59, 62, 67], 43, [74, 76, 79, 0, 81, 79, 76, 0]],
+  [[52, 55, 59, 64], 40, [76, 74, 71, 0, 74, 76, 79, 0]],
+  [[45, 48, 52, 57], 33, [72, 74, 76, 0, 79, 76, 72, 0]],
+  [[50, 54, 57, 62], 38, [74, 72, 71, 0, 69, 71, 74, 0]],
 ]
-
-const chords = [
-  [261.63, 329.63, 392],
-  [220, 261.63, 329.63],
-  [174.61, 220, 261.63],
-  [196, 246.94, 293.66],
-  [164.81, 196, 246.94],
-  [220, 261.63, 329.63],
-  [146.83, 174.61, 220],
-  [196, 246.94, 293.66],
-]
+const hz = (midi) => 440 * 2 ** ((midi - 69) / 12)
 
 export async function startChristmasMusic() {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext
   if (!AudioContextClass) throw new Error('This browser does not support audio playback')
-
   const context = new AudioContextClass()
   const master = context.createGain()
   master.gain.value = 0.22
   master.connect(context.destination)
 
-  function tone(frequency, start, duration, level, instrument) {
+  function note(midi, start, duration, level, kind = 'pluck') {
     const oscillator = context.createOscillator()
     const envelope = context.createGain()
-    oscillator.type = instrument === 'strings' ? 'sawtooth' : instrument === 'flute' ? 'triangle' : 'sine'
-    oscillator.frequency.value = frequency
-
-    const attack = instrument === 'strings' ? 0.32 : instrument === 'flute' ? 0.08 : 0.012
-    const release = instrument === 'strings' ? 0.42 : instrument === 'flute' ? 0.18 : 0.32
+    const filter = context.createBiquadFilter()
+    oscillator.type = kind === 'bass' ? 'sine' : 'triangle'
+    oscillator.frequency.setValueAtTime(hz(midi), start)
+    filter.type = 'lowpass'
+    filter.frequency.value = kind === 'pluck' ? 1900 : kind === 'lead' ? 2400 : 500
     envelope.gain.setValueAtTime(0.0001, start)
-    envelope.gain.linearRampToValueAtTime(level, start + attack)
-    envelope.gain.setValueAtTime(level, start + duration - release)
+    envelope.gain.linearRampToValueAtTime(level, start + (kind === 'lead' ? .035 : .006))
     envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration)
-
-    if (instrument === 'strings') {
-      const filter = context.createBiquadFilter()
-      filter.type = 'lowpass'
-      filter.frequency.value = 980
-      oscillator.connect(filter).connect(envelope)
-    } else {
-      oscillator.connect(envelope)
-    }
-    envelope.connect(master)
+    oscillator.connect(filter).connect(envelope).connect(master)
     oscillator.start(start)
-    oscillator.stop(start + duration + 0.02)
+    oscillator.stop(start + duration + .02)
   }
 
-  function chime(frequency, start, level = 0.11) {
-    tone(frequency, start, 0.72, level, 'chime')
-    tone(frequency * 2, start, 0.36, level * 0.12, 'chime')
+  const noiseBuffer = context.createBuffer(1, Math.floor(context.sampleRate * .18), context.sampleRate)
+  const noise = noiseBuffer.getChannelData(0)
+  for (let i = 0; i < noise.length; i++) noise[i] = Math.random() * 2 - 1
+
+  function percussion(start, kind) {
+    const source = context.createBufferSource()
+    const filter = context.createBiquadFilter()
+    const envelope = context.createGain()
+    source.buffer = noiseBuffer
+    filter.type = kind === 'bell' ? 'highpass' : 'bandpass'
+    filter.frequency.value = kind === 'bell' ? 6500 : 1450
+    envelope.gain.setValueAtTime(kind === 'bell' ? .037 : .065, start)
+    envelope.gain.exponentialRampToValueAtTime(.0001, start + (kind === 'bell' ? .11 : .095))
+    source.connect(filter).connect(envelope).connect(master)
+    source.start(start)
+    source.stop(start + .14)
+  }
+
+  function strum(chord, start, soft = false) {
+    chord.forEach((pitch, index) => note(pitch, start + index * .018, .48, soft ? .032 : .052))
   }
 
   function playPhrase() {
-    const start = context.currentTime + 0.08
-    melody.forEach((note, index) => {
-      const time = start + index * stepSeconds
-      const chord = chords[Math.floor(index / 8)]
-
-      if (index % 8 === 0) {
-        chord.forEach((frequency) => tone(frequency, time, 2.12, 0.055, 'strings'))
-        tone(chord[0] / 2, time, 1.7, 0.1, 'flute')
-      }
-      if (index % 2 === 0) chime(chord[(index / 2) % 3] * 2, time, 0.055)
-      if (note) {
-        tone(note, time, index % 8 === 7 ? 0.62 : 0.42, 0.16, 'flute')
-        if (index % 4 === 0) chime(note * 2, time, 0.075)
+    const start = context.currentTime + .08
+    bars.forEach(([chord, bass, lead], barIndex) => {
+      const at = start + barIndex * 4 * beat
+      note(bass, at, 1.2, .13, 'bass')
+      note(bass + 7, at + 2 * beat, .85, .085, 'bass')
+      strum(chord, at)
+      strum(chord, at + 1.5 * beat, true)
+      strum(chord, at + 2.5 * beat)
+      strum(chord, at + 3.5 * beat, true)
+      lead.forEach((pitch, step) => {
+        if (pitch) note(pitch, at + step * beat / 2, step % 2 ? .24 : .34, .085, 'lead')
+      })
+      for (let step = 0; step < 8; step++) {
+        percussion(at + step * beat / 2, 'bell')
+        if (step === 2 || step === 6) percussion(at + step * beat / 2, 'tap')
       }
     })
   }
@@ -92,7 +90,7 @@ export async function startChristmasMusic() {
     throw error
   }
 
-  const interval = window.setInterval(playPhrase, melody.length * stepSeconds * 1000)
+  const interval = window.setInterval(playPhrase, bars.length * 4 * beat * 1000)
   return () => {
     window.clearInterval(interval)
     master.gain.setTargetAtTime(0.0001, context.currentTime, 0.08)
