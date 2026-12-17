@@ -129,6 +129,7 @@ export const cardConfig = {
     letterFrom: 'LOVE, {sender}',
   },
   confession: {
+    flowerPetalAria: '輕觸洋桔梗，讓花瓣飄落',
     ariaLabel: '給{recipient}的聖誕邀請函',
     seal: '{sender}　♡　{recipient}',
     credit: 'A MESSAGE FROM {sender}',
