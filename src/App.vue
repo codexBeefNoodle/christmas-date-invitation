@@ -1003,7 +1003,7 @@ onMounted(() => {
   updateCountdown()
   countdownTimer = window.setInterval(updateCountdown, 1000)
   const snow = document.querySelector('#snowfall')
-  for (let index = 0; index < (window.matchMedia('(max-width: 700px)').matches ? 12 : 28); index += 1) {
+  for (let index = 0; index < (window.matchMedia('(max-width: 700px)').matches ? 8 : 18); index += 1) {
     const flake = document.createElement('span')
     flake.className = 'snowflake'
     const glyph = document.createElement('span')
