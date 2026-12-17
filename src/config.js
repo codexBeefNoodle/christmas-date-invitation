@@ -77,7 +77,6 @@ export const cardConfig = {
     wordmark: 'OUR LITTLE CHRISTMAS DATE',
     filmCreditPrefix: 'A FILM BY',
     musicCredit: 'A CHRISTMAS DATE FOR US',
-    footerHeart: '♡♡',
   },
   navigation: {
     toggle: '行程',
