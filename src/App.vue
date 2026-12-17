@@ -13,7 +13,7 @@
       <p class="sidebar-footer">{{ config.people.sender }} <span>{{ config.navigation.footerHeart }}</span> {{ config.people.recipient }}</p>
     </nav>
     <main id="top">
-      <section class="opening scene page-step is-active" id="opening" :data-page="pageIndex('cover')" v-show="currentPage === pageIndex('cover')" :class="{ 'is-active': currentPage === pageIndex('cover') }" :aria-hidden="currentPage !== pageIndex('cover')">
+      <section v-if="currentPage === pageIndex('cover')" class="opening scene page-step is-active" id="opening" :data-page="pageIndex('cover')" :class="{ 'is-active': currentPage === pageIndex('cover') }" :aria-hidden="currentPage !== pageIndex('cover')">
         <svg class="poster-frame" viewBox="0 0 650 1080" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <radialGradient id="baubleGold" cx="32%" cy="27%" r="72%"><stop stop-color="#f4f6ff"/><stop offset=".28" stop-color="#a7bce8"/><stop offset=".7" stop-color="#5d78b6"/><stop offset="1" stop-color="#263d78"/></radialGradient>
@@ -74,7 +74,7 @@
         <span class="scene-count">{{ pageNumber(pageIndex('cover')) }} <i>／</i> {{ pageNumber(config.navigation.pages.length - 1) }}</span>
       </section>
 
-      <section class="confession scene page-step" id="confession" :data-page="pageIndex('confession')" v-show="currentPage === pageIndex('confession')" :class="{ 'is-active': currentPage === pageIndex('confession') }" :aria-label="text(config.confession.ariaLabel)" :aria-hidden="currentPage !== pageIndex('confession')">
+      <section v-if="currentPage === pageIndex('confession')" class="confession scene page-step" id="confession" :data-page="pageIndex('confession')" :class="{ 'is-active': currentPage === pageIndex('confession') }" :aria-label="text(config.confession.ariaLabel)" :aria-hidden="currentPage !== pageIndex('confession')">
         <svg class="confession-lisianthus" viewBox="0 0 180 220" role="button" tabindex="0" focusable="true" :aria-label="text(config.confession.flowerPetalAria)" @click.stop="scatterFlowerPetals" @keydown.enter.prevent="scatterFlowerPetals" @keydown.space.prevent="scatterFlowerPetals">
           <rect width="180" height="220" fill="transparent" pointer-events="all" />
           <defs>
@@ -117,7 +117,7 @@
         </div>
       </section>
 
-      <section class="date-scene scene page-step" id="date-scene" :data-page="pageIndex('countdown')" :data-day="dateDisplay.day" v-show="currentPage === pageIndex('countdown')" :class="{ 'is-active': currentPage === pageIndex('countdown') }" :aria-hidden="currentPage !== pageIndex('countdown')">
+      <section v-if="currentPage === pageIndex('countdown')" class="date-scene scene page-step" id="date-scene" :data-page="pageIndex('countdown')" :data-day="dateDisplay.day" :class="{ 'is-active': currentPage === pageIndex('countdown') }" :aria-hidden="currentPage !== pageIndex('countdown')">
         <div class="date-heading"><p class="eyebrow">{{ text(config.countdown.eyebrow) }}</p><h2>{{ text(config.countdown.title[0]) }}<br /><span>{{ text(config.countdown.title[1]) }}</span></h2>
           <div class="countdown" :aria-label="config.countdown.ariaLabel"><div><b id="days">--</b><span>{{ config.ui.dateUnits.days }}</span></div><i>:</i><div><b id="hours">--</b><span>{{ config.ui.dateUnits.hours }}</span></div><i>:</i><div><b id="minutes">--</b><span>{{ config.ui.dateUnits.minutes }}</span></div><i>:</i><div><b id="seconds">--</b><span>{{ config.ui.dateUnits.seconds }}</span></div></div>
           <p class="date-stamp">{{ dateDisplay.year }} 年 {{ dateDisplay.monthNumber }} 月 {{ dateDisplay.day }} 日 <span>{{ dateDisplay.weekday }}</span></p>
@@ -126,7 +126,7 @@
         <div class="step-navigation"><button class="step-back" :data-go="previousPage('countdown')" type="button">{{ config.ui.previous }}</button><button class="step-next" :data-go="nextPage('countdown')" type="button">{{ config.ui.nextPrefix }}{{ pageLabel(nextPage('countdown')) }} <span>{{ config.ui.nextArrow }}</span></button></div>
       </section>
 
-      <section v-for="item in config.itinerary" :key="item.key" class="reveal-scene scene page-step" :id="`${item.key}-page`" :data-page="pageIndex(item.key)" v-show="currentPage === pageIndex(item.key)" :class="{ 'is-active': currentPage === pageIndex(item.key) }" :aria-hidden="currentPage !== pageIndex(item.key)">
+      <template v-for="item in config.itinerary" :key="item.key"><section v-if="currentPage === pageIndex(item.key)" class="reveal-scene scene page-step" :id="`${item.key}-page`" :data-page="pageIndex(item.key)" :class="{ 'is-active': currentPage === pageIndex(item.key) }" :aria-hidden="currentPage !== pageIndex(item.key)">
         <div v-if="item.art === 'museum'" class="museum-art" aria-hidden="true"><img :src="assetUrl('museum-art.svg')" alt="" /></div>
         <div v-else-if="item.art === 'dinner'" class="dinner-art" aria-hidden="true"><img :src="assetUrl('dinner-art.svg')" alt="" /></div>
         <div class="instruction-page">
@@ -226,8 +226,9 @@
           <div class="step-navigation"><button class="step-back" :data-go="previousPage(item.key)" type="button">{{ config.ui.previous }}</button><button class="step-next" :data-go="nextPage(item.key)" type="button">{{ item.key === config.navigation.pages[config.navigation.pages.length - 2]?.key ? text(config.ui.lastStepPrefix) : text(config.ui.nextPrefix) }}{{ pageLabel(nextPage(item.key)) }} <span>{{ config.ui.nextArrow }}</span></button></div>
         </div>
       </section>
+      </template>
 
-      <section class="reply-scene scene page-step" id="reply-scene" :data-page="pageIndex('reply')" v-show="currentPage === pageIndex('reply')" :class="{ 'is-active': currentPage === pageIndex('reply') }" :aria-hidden="currentPage !== pageIndex('reply')">
+      <section v-if="currentPage === pageIndex('reply')" class="reply-scene scene page-step" id="reply-scene" :data-page="pageIndex('reply')" :class="{ 'is-active': currentPage === pageIndex('reply') }" :aria-hidden="currentPage !== pageIndex('reply')">
         <canvas ref="fireworksCanvas" class="fireworks-canvas" :class="{ 'is-dimming': !fireworksActive }" v-show="fireworksVisible" aria-hidden="true"></canvas>
         <div class="reply-content" v-show="!fireworksVisible && !finaleVisible">
         <div class="reply-orbit" aria-hidden="true"><span>♡</span></div>
@@ -610,7 +611,7 @@ function startFireworks() {
     let launchCount = 0
     let finaleLaunched = false
     const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
+      const ratio = window.matchMedia('(max-width: 700px)').matches ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = Math.round(canvas.clientWidth * ratio)
       canvas.height = Math.round(canvas.clientHeight * ratio)
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
@@ -622,7 +623,7 @@ function startFireworks() {
     resize()
     const burst = (x, y, colorIndex, pattern = 'chrysanthemum') => {
       fireworksSound?.burst(pattern === 'willow' ? 0.8 : 1)
-      const count = 92 + Math.floor(Math.random() * 25)
+      const count = (window.matchMedia('(max-width: 700px)').matches ? 48 : 92) + Math.floor(Math.random() * 16)
       const ring = pattern === 'ring'
       const willow = pattern === 'willow'
       const offset = Math.random() * Math.PI * 2
@@ -632,7 +633,7 @@ function startFireworks() {
         const tint = index % 7 === 0 ? 4 : index % 4 === 0 ? 2 : colorIndex
         fireworksParticles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed + (willow ? .2 : 0), colorIndex: tint, alpha: 1, decay: willow ? .02 + Math.random() * .006 : .023 + Math.random() * .009, gravity: willow ? .045 : .035 + Math.random() * .018, drag: .986, tail: 2.2 + Math.random() * 2.2 })
       }
-      for (let index = 0; index < 18; index += 1) {
+      for (let index = 0; index < (window.matchMedia('(max-width: 700px)').matches ? 8 : 18); index += 1) {
         const angle = Math.random() * Math.PI * 2
         const speed = .8 + Math.random() * 2.4
         fireworksParticles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, colorIndex: index % 3 === 0 ? 4 : 2, alpha: .9, decay: .035 + Math.random() * .018, gravity: .025, drag: .98, tail: 1.5 })
@@ -1002,7 +1003,7 @@ onMounted(() => {
   updateCountdown()
   countdownTimer = window.setInterval(updateCountdown, 1000)
   const snow = document.querySelector('#snowfall')
-  for (let index = 0; index < 28; index += 1) {
+  for (let index = 0; index < (window.matchMedia('(max-width: 700px)').matches ? 12 : 28); index += 1) {
     const flake = document.createElement('span')
     flake.className = 'snowflake'
     const glyph = document.createElement('span')
