@@ -1,80 +1,98 @@
-// Original acoustic holiday pop loop, synthesized locally with Web Audio.
-const beat = 60 / 96
-const bars = [
-  [[55, 59, 62, 67], 43, [74, 0, 76, 79, 76, 74, 71, 0]],
-  [[52, 55, 59, 64], 40, [71, 0, 74, 76, 74, 71, 67, 0]],
-  [[48, 52, 55, 60], 36, [72, 0, 74, 76, 79, 76, 74, 0]],
-  [[50, 54, 57, 62], 38, [69, 0, 71, 74, 76, 74, 71, 0]],
-  [[55, 59, 62, 67], 43, [74, 76, 79, 0, 81, 79, 76, 0]],
-  [[52, 55, 59, 64], 40, [76, 74, 71, 0, 74, 76, 79, 0]],
-  [[45, 48, 52, 57], 33, [72, 74, 76, 0, 79, 76, 72, 0]],
-  [[50, 54, 57, 62], 38, [74, 72, 71, 0, 69, 71, 74, 0]],
-]
+// An original, softly picked Christmas pop theme. No downloaded audio is used.
+const beat = 60 / 84
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12)
+const progression = [
+  { bass: 43, pick: [55, 62, 59, 62], melody: [74, 0, 76, 0, 79, 76, 74, 0] },
+  { bass: 42, pick: [54, 62, 57, 62], melody: [71, 0, 74, 0, 76, 74, 71, 0] },
+  { bass: 40, pick: [52, 59, 55, 59], melody: [72, 0, 74, 76, 74, 0, 71, 0] },
+  { bass: 36, pick: [48, 55, 52, 55], melody: [67, 0, 71, 0, 72, 74, 72, 0] },
+  { bass: 45, pick: [57, 64, 60, 64], melody: [76, 0, 79, 0, 81, 79, 76, 0] },
+  { bass: 38, pick: [50, 57, 54, 57], melody: [74, 0, 76, 0, 79, 76, 74, 0] },
+  { bass: 43, pick: [55, 62, 59, 62], melody: [71, 0, 74, 76, 74, 0, 71, 0] },
+  { bass: 38, pick: [50, 57, 54, 57], melody: [69, 0, 71, 0, 74, 0, 0, 0] },
+]
 
 export async function startChristmasMusic() {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext
   if (!AudioContextClass) throw new Error('This browser does not support audio playback')
   const context = new AudioContextClass()
   const master = context.createGain()
-  master.gain.value = 0.22
+  master.gain.value = .22
   master.connect(context.destination)
 
-  function note(midi, start, duration, level, kind = 'pluck') {
-    const oscillator = context.createOscillator()
-    const envelope = context.createGain()
-    const filter = context.createBiquadFilter()
-    oscillator.type = kind === 'bass' ? 'sine' : 'triangle'
-    oscillator.frequency.setValueAtTime(hz(midi), start)
-    filter.type = 'lowpass'
-    filter.frequency.value = kind === 'pluck' ? 1900 : kind === 'lead' ? 2400 : 500
-    envelope.gain.setValueAtTime(0.0001, start)
-    envelope.gain.linearRampToValueAtTime(level, start + (kind === 'lead' ? .035 : .006))
-    envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration)
-    oscillator.connect(filter).connect(envelope).connect(master)
-    oscillator.start(start)
-    oscillator.stop(start + duration + .02)
+  const room = context.createDelay(.4)
+  const feedback = context.createGain()
+  const roomLevel = context.createGain()
+  room.delayTime.value = .22
+  feedback.gain.value = .15
+  roomLevel.gain.value = .12
+  room.connect(feedback).connect(room)
+  room.connect(roomLevel).connect(master)
+
+  const plucks = new Map()
+  function pluckBuffer(midi) {
+    if (plucks.has(midi)) return plucks.get(midi)
+    const rate = context.sampleRate
+    const length = Math.floor(rate * 1.4)
+    const buffer = context.createBuffer(1, length, rate)
+    const data = buffer.getChannelData(0)
+    const frequency = hz(midi)
+    let body = 0
+    for (let i = 0; i < length; i++) {
+      const time = i / rate
+      const phase = 2 * Math.PI * frequency * time
+      const harmonics = Math.sin(phase) * .72 + Math.sin(phase * 2) * .3 + Math.sin(phase * 3) * .12
+      body = body * .9 + (Math.random() * 2 - 1) * .1
+      data[i] = (harmonics + body * .1) * (1 - Math.exp(-time * 600)) * Math.exp(-time * 5.5)
+    }
+    plucks.set(midi, buffer)
+    return buffer
   }
 
-  const noiseBuffer = context.createBuffer(1, Math.floor(context.sampleRate * .18), context.sampleRate)
-  const noise = noiseBuffer.getChannelData(0)
-  for (let i = 0; i < noise.length; i++) noise[i] = Math.random() * 2 - 1
-
-  function percussion(start, kind) {
+  function pluck(midi, at, level = .12) {
     const source = context.createBufferSource()
-    const filter = context.createBiquadFilter()
-    const envelope = context.createGain()
-    source.buffer = noiseBuffer
-    filter.type = kind === 'bell' ? 'highpass' : 'bandpass'
-    filter.frequency.value = kind === 'bell' ? 6500 : 1450
-    envelope.gain.setValueAtTime(kind === 'bell' ? .037 : .065, start)
-    envelope.gain.exponentialRampToValueAtTime(.0001, start + (kind === 'bell' ? .11 : .095))
-    source.connect(filter).connect(envelope).connect(master)
-    source.start(start)
-    source.stop(start + .14)
+    const gain = context.createGain()
+    source.buffer = pluckBuffer(midi)
+    gain.gain.value = level
+    source.connect(gain).connect(master)
+    gain.connect(room)
+    source.start(at)
   }
 
-  function strum(chord, start, soft = false) {
-    chord.forEach((pitch, index) => note(pitch, start + index * .018, .48, soft ? .032 : .052))
+  function tone(midi, at, duration, level, type = 'sine') {
+    const oscillator = context.createOscillator()
+    const gain = context.createGain()
+    oscillator.type = type
+    oscillator.frequency.setValueAtTime(hz(midi), at)
+    gain.gain.setValueAtTime(.0001, at)
+    gain.gain.linearRampToValueAtTime(level, at + .025)
+    gain.gain.exponentialRampToValueAtTime(.0001, at + duration)
+    oscillator.connect(gain).connect(master)
+    gain.connect(room)
+    oscillator.start(at)
+    oscillator.stop(at + duration + .02)
+  }
+
+  function bell(midi, at) {
+    tone(midi, at, 1.25, .035)
+    tone(midi + 12, at, .7, .01)
   }
 
   function playPhrase() {
+    progression.forEach(({ pick }) => pick.forEach(pluckBuffer))
     const start = context.currentTime + .08
-    bars.forEach(([chord, bass, lead], barIndex) => {
-      const at = start + barIndex * 4 * beat
-      note(bass, at, 1.2, .13, 'bass')
-      note(bass + 7, at + 2 * beat, .85, .085, 'bass')
-      strum(chord, at)
-      strum(chord, at + 1.5 * beat, true)
-      strum(chord, at + 2.5 * beat)
-      strum(chord, at + 3.5 * beat, true)
-      lead.forEach((pitch, step) => {
-        if (pitch) note(pitch, at + step * beat / 2, step % 2 ? .24 : .34, .085, 'lead')
-      })
+    progression.forEach(({ bass, pick, melody }, bar) => {
+      const barStart = start + bar * 4 * beat
+      tone(bass, barStart, 1.3, .11)
+      tone(bass + 7, barStart + 2 * beat, 1.05, .07)
       for (let step = 0; step < 8; step++) {
-        percussion(at + step * beat / 2, 'bell')
-        if (step === 2 || step === 6) percussion(at + step * beat / 2, 'tap')
+        const at = barStart + step * beat / 2
+        const pitch = pick[[0, 1, 2, 1, 0, 3, 2, 1][step]]
+        pluck(pitch, at, step === 0 || step === 4 ? .14 : .085)
+        if (melody[step]) tone(melody[step], at, step === 6 ? .48 : .36, .054, 'triangle')
       }
+      if (bar === 0 || bar === 4) bell(pick[3] + 24, barStart)
+      if (bar === 3 || bar === 7) bell(pick[3] + 24, barStart + 3.5 * beat)
     })
   }
 
@@ -90,10 +108,10 @@ export async function startChristmasMusic() {
     throw error
   }
 
-  const interval = window.setInterval(playPhrase, bars.length * 4 * beat * 1000)
+  const interval = window.setInterval(playPhrase, progression.length * 4 * beat * 1000)
   return () => {
     window.clearInterval(interval)
-    master.gain.setTargetAtTime(0.0001, context.currentTime, 0.08)
+    master.gain.setTargetAtTime(.0001, context.currentTime, .08)
     window.setTimeout(() => context.close(), 300)
   }
 }
