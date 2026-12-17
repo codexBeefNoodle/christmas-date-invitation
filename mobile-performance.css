@@ -1,0 +1,32 @@
+/* Keep the card lively on phones without continuously repainting large layers. */
+@media (max-width: 700px) {
+  .film-grain { display: none; }
+  .snowflake { filter: none; will-change: auto; }
+  .snowflake-glyph { animation: none; will-change: auto; }
+  .opening.page-step.is-active .poster-ornament:not(.is-swinging) .ornament-swing { animation: none; }
+  .opening.page-step.is-active .poster-star { animation: mobile-star-twinkle 5s ease-in-out infinite; }
+  .finale-tree.is-lit .tree-lights circle {
+    animation: treeBulbIgnite .58s cubic-bezier(.2,.8,.25,1) var(--ignite-delay,.9s) both;
+  }
+  .finale-tree.is-lit .tree-topper-emblem {
+    filter: brightness(1.3) drop-shadow(0 0 14px #fff1d2) drop-shadow(0 0 26px #e8a756);
+    animation: mobile-tree-twinkle 2.8s 3.55s ease-in-out infinite alternate;
+  }
+  .opening.page-step.is-active #open-envelope,
+  .step-sidebar-toggle { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@keyframes mobile-star-twinkle {
+  0%, 70%, 100% { opacity: .8; }
+  82% { opacity: 1; }
+}
+@keyframes mobile-tree-twinkle {
+  from { opacity: .8; transform: scale(.98); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .opening.page-step.is-active .poster-star,
+  .finale-tree.is-lit .tree-topper-emblem,
+  .finale-tree.is-lit .tree-lights circle { animation: none; }
+}
