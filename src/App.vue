@@ -59,9 +59,9 @@
             <button class="cover-music-toggle" type="button" :aria-label="musicPlaying ? config.ui.musicPause : config.ui.musicPlay" :title="musicPlaying ? config.ui.musicPause : config.ui.musicPlay" :aria-pressed="musicPlaying" @click="toggleMusic"><span aria-hidden="true">♫</span></button>
           </div>
           <p class="opening-sub"><span v-for="(line, index) in config.cover.intro" :key="index" class="opening-intro-line">{{ text(line) }}</span></p>
-          <nav class="poster-activities" :aria-label="config.ui.itineraryNavLabel">
-            <button v-for="stage in config.itinerary" :key="stage.key" class="cover-itinerary-link" type="button" :data-go="pageIndex(stage.key)">{{ text(stage.navigationLabel) }}</button>
-          </nav>
+          <div class="poster-activities" role="list" :aria-label="config.ui.itineraryNavLabel">
+            <span v-for="stage in config.itinerary" :key="stage.key" class="cover-itinerary-label" role="listitem">{{ text(stage.navigationLabel) }}</span>
+          </div>
           <div class="poster-divider"><span>✦</span></div>
           <button class="button button-gold" id="open-envelope" type="button">{{ text(config.cover.openEnvelope) }} <span class="invitation-seal" aria-hidden="true"><svg viewBox="0 0 36 36" focusable="false"><circle class="seal-rim" cx="18" cy="18" r="16"/><circle class="seal-inner-rim" cx="18" cy="18" r="13.2"/><path class="seal-letter" d="M13 18V9.5h10V18M15.5 12.5h5M15.5 15h4"/><path class="seal-envelope" d="M8.5 17.5 18 24l9.5-6.5v9h-19zM8.5 17.5l9.5 6.2 9.5-6.2"/><path class="seal-unfold" d="M18 20v-8m-3 3 3-3 3 3"/><path class="seal-glint" d="m8.7 10 .7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span></button>
           <div class="cover-invitation">
