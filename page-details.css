@@ -635,23 +635,33 @@
   margin: 15px auto 0;
   white-space: normal;
 }
-.cover-itinerary-link {
+.cover-itinerary-label {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   padding: 0 18px;
-  border: 0;
-  background: transparent;
   color: #f5e8cb;
   font-size: clamp(10px, 1.5vw, 12px);
   font-weight: 600;
   letter-spacing: .08em;
-  cursor: pointer;
-  transition: color .2s ease, text-shadow .2s ease;
+  cursor: default;
+  transition: color .35s ease, text-shadow .35s ease, transform .35s cubic-bezier(.2, .75, .3, 1);
 }
-.cover-itinerary-link:not(:last-child)::after {
+.cover-itinerary-label::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 6px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f4d18a, transparent);
+  opacity: 0;
+  transform: scaleX(.35);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.cover-itinerary-label:not(:last-child)::after {
   content: "";
   position: absolute;
   right: 0;
@@ -661,17 +671,24 @@
   background: #e5d6b880;
   transform: translateY(-50%);
 }
-.cover-itinerary-link:hover,
-.cover-itinerary-link:focus-visible {
-  color: #ffe1a1;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-  text-shadow: 0 0 10px #f5cb7959;
+.cover-itinerary-label:hover {
+  color: #ffe9b4;
+  text-shadow: 0 0 14px #f5cb7980;
+  transform: translateY(-2px);
 }
-.cover-itinerary-link:focus-visible { outline: 1px solid #ffe6ab; outline-offset: 2px; }
+.cover-itinerary-label:hover::before { opacity: 1; transform: scaleX(1); }
+@media (hover: none) {
+  .cover-itinerary-label:hover { color: #f5e8cb; text-shadow: none; transform: none; }
+  .cover-itinerary-label:hover::before { opacity: 0; transform: scaleX(.35); }
+  .cover-itinerary-label:active { color: #ffe9b4; text-shadow: 0 0 12px #f5cb7966; }
+  .cover-itinerary-label:active::before { opacity: 1; transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-itinerary-label,
+  .cover-itinerary-label::before { transition: none; }
+}
 @media (max-width: 380px) {
-  .cover-itinerary-link { padding-inline: 11px; letter-spacing: .02em; }
+  .cover-itinerary-label { padding-inline: 11px; letter-spacing: .02em; }
 }
 #opening .opening-copy > #open-envelope {
   position: relative;
