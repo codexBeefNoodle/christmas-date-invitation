@@ -833,3 +833,42 @@
   .cover-music-toggle::after,
   .cover-music-toggle span { animation: none; }
 }
+
+/* Give the cover a clear reading path while keeping its Christmas border. */
+#opening .poster-frame .poster-gift { opacity: .84; }
+#opening .poster-frame .poster-gift:nth-child(-n+2) { opacity: .72; }
+#opening .poster-frame .poster-pines { opacity: .72; }
+#opening .poster-frame .poster-snowflakes { opacity: .78; }
+#opening .poster-frame .poster-ornament { opacity: .9; }
+#opening .poster-frame .poster-gift { transition: filter .3s ease, opacity .35s ease; }
+#opening .poster-frame .poster-gift:hover,
+#opening .poster-frame .poster-gift.is-noticed,
+#opening .poster-frame .poster-gift.is-opening,
+#opening .poster-frame .poster-gift:nth-child(-n+2):hover,
+#opening .poster-frame .poster-gift:nth-child(-n+2).is-noticed,
+#opening .poster-frame .poster-gift:nth-child(-n+2).is-opening { opacity: 1; }
+.topbar .wordmark,
+.topbar-note { text-shadow: 0 2px 9px #152a50b8; }
+
+@media (min-width: 701px) {
+  #opening .opening-copy {
+    padding-top: clamp(108px, 14svh, 140px);
+    padding-bottom: clamp(28px, 4svh, 45px);
+  }
+  #opening .poster-date {
+    margin-top: clamp(11px, 1.6svh, 17px);
+    padding-block: 7px 8px;
+    border-color: #f3d18a80;
+    color: #f0d297;
+    font-size: clamp(18px, 3vw, 25px);
+  }
+  #opening .opening-sub { margin-top: clamp(19px, 2.5svh, 27px); }
+  #opening .poster-activities { margin-top: 10px; }
+  #opening .opening-copy > #open-envelope { margin-top: clamp(20px, 3svh, 28px); }
+  #opening .cover-invitation { margin-top: clamp(9px, 1.5svh, 14px); }
+}
+
+@media (max-width: 700px) {
+  #opening .poster-frame .poster-gift { opacity: .88; }
+  #opening .poster-frame .poster-pines { opacity: .8; }
+}
