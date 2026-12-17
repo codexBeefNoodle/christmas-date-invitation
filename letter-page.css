@@ -169,6 +169,17 @@
   outline: none;
   filter: drop-shadow(0 10px 14px #111e3c73) drop-shadow(0 0 18px #fff2cfa8);
 }
+.confession.is-active .confession-lisianthus.is-nodding {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  animation: lisianthus-nod 1s cubic-bezier(.22, .74, .25, 1) both;
+}
+@keyframes lisianthus-nod {
+  0%, 100% { transform: translateY(0) rotate(-6deg) scaleY(1); }
+  28% { transform: translateY(7px) rotate(-11deg) scaleY(.9); }
+  55% { transform: translateY(0) rotate(-2deg) scaleY(1.025); }
+  76% { transform: translateY(3px) rotate(-8deg) scaleY(.98); }
+}
 .lisianthus-falling-petal {
   position: absolute;
   z-index: 4;
@@ -292,6 +303,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lisianthus-falling-petal { display: none; }
+  .confession.is-active .confession-lisianthus.is-nodding { animation: none; }
   .confession-inner,
   .confession.is-active .confession-lisianthus,
   .confession.is-active .confession-lisianthus .lisianthus-petal,
