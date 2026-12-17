@@ -163,10 +163,14 @@
   pointer-events: auto;
   cursor: pointer;
   touch-action: manipulation;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
   filter: drop-shadow(0 10px 14px #111e3c73) drop-shadow(0 0 13px #f7f0cb2b);
 }
+.confession-lisianthus:focus,
 .confession-lisianthus:focus-visible {
-  outline: none;
+  outline: none !important;
+  box-shadow: none;
   filter: drop-shadow(0 10px 14px #111e3c73) drop-shadow(0 0 18px #fff2cfa8);
 }
 .confession.is-active .confession-lisianthus.is-nodding {
